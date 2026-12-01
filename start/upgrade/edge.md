@@ -3,7 +3,7 @@
 To update the Portainer Edge Agent to the latest version, follow the below instructions for your Edge environment.
 
 {% hint style="info" %}
-Always match the agent version to the Portainer Server version. In other words, when you're installing or updating to Portainer 3.1.0 make sure all of the agents are also on version 3.1.0.
+Always match the agent version to the Portainer Server version. In other words, when you're installing or updating to Portainer 3.2.0 make sure all of the agents are also on version 3.2.0.
 {% endhint %}
 
 {% hint style="danger" %}

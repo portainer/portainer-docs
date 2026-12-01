@@ -60,9 +60,8 @@ We aim to release a new version every month, with a new LTS release every 4 mont
 
 | Release      | Release Date    | End of support/maintenance |
 | ------------ | --------------- | -------------------------- |
-| 2.39 LTS     | February 2026   | November 2026              |
 | **2.45 LTS** | **August 2026** | **May 2027**               |
-| 3.0 STS      | October 2026    | November 2026              |
+| 3.2 STS      | December 2026   | January 2027               |
 
 ### Planned releases
 
@@ -70,8 +69,6 @@ We intend to release a new version every month, with a new LTS release (in bold 
 
 | Release     | Release Date      | End of support/maintenance |
 | ----------- | ----------------- | -------------------------- |
-| 3.1 STS     | November 2026     | December 2026              |
-| 3.2 STS     | November 2026     | December 2026              |
 | **3.3 LTS** | **December 2026** | **September 2027**         |
 | 3.4 STS     | January 2026      | February 2027              |
 | 3.5 STS     | February 2027     | March 2027                 |
@@ -86,6 +83,8 @@ The following releases have passed the end of support date and are no longer mai
 
 | Release  | Release Date | End of support/maintenance |
 | -------- | ------------ | -------------------------- |
+| 3.1 STS  | Nov 2026     | Dec 2026                   |
+| 3.0 STS  | Oct 2026     | Nov 2026                   |
 | 2.44 STS | Jul 2026     | Aug 2026                   |
 | 2.43 STS | Jun 2026     | Jul 2026                   |
 | 2.42 STS | May 2026     | Jun 2026                   |
