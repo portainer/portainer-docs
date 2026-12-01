@@ -20,7 +20,7 @@ You can now select one or more Kubernetes applications from the list view and [d
 
 <figure><img src=".gitbook/assets/3.1-applications-download-yaml.png" alt=""><figcaption></figcaption></figure>
 
-#### Kubernetes Pod Security support for D2
+#### Kubernetes Pod Security support for D2K
 
 [D2K environments](admin/environments/add/add-a-d2k-environment.md) now surface the Kubernetes Pod Security level enforced on their namespace directly in the Docker container and stack creation forms, so you find out what's refused before submitting instead of after. On a "restricted" namespace, creating a container now turns on **Drop all capabilities** and the `no-new-privileges` security option automatically, and requires a numeric non-root user before the form can be submitted.
 
