@@ -23,8 +23,9 @@ December 10, 2026
 
 **Known issues with Podman**
 
-* Support for only CentOS 9, Podman 5 rootful
+* Podman 5 and 6 are supported in rootful mode only
 * It's not possible to add Podman environments via socket, when running a Portainer server on Docker (and vice versa)
+* On Podman 6, a stack deployed from a Git repository with relative path volumes deploys, but its stack details page shows no containers
 
 **Known issues with Talos clusters managed by Omni**
 
@@ -38,7 +39,7 @@ December 10, 2026
 * Stopped forwarding the Portainer session cookie to the agent on console, exec, attach and pod shell connections
 * Restricted the temporary proxy used while deploying to agent environments to local connections
 * Restricted the post-login redirect to Portainer pages. Browser sessions can no longer open workload proxy, exec, attach, port-forward or WebSocket streams through Portainer's environment proxy
-* Upgraded `github.com/containerd/containerd/v2` to 2.2.10, fixing CVE-2026-95837 and CVE-2026-95839; `golang.org/x/net` to 0.62.0, fixing CVE-2026-78661; and `github.com/klauspost/compress` to 1.20.2, fixing CVE-2026-116591
+* Upgraded `github.com/containerd/containerd/v2` to 2.2.10, fixing CVE-2026-95837 and CVE-2026-95839; `golang.org/x/net` to 0.62.0, fixing CVE-2026-78661; `github.com/klauspost/compress` to 1.20.2, fixing CVE-2026-116591; and `kubectl` in the kubectl shell image to 1.37.4, fixing CVE-2026-78663, CVE-2026-78661 and CVE-2026-97045
 * Tightened the Content-Security-Policy so the Portainer UI only loads scripts and fonts from, and only sends network requests to, the Portainer server, and no longer loads any third-party scripts
 * Changed the agent to verify a caller's signature before trusting its public key. Portainer and the agent now log a warning at startup when `AGENT_SECRET` is not set
 * Added access control enforcement to custom template Git re-fetch

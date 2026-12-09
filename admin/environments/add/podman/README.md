@@ -8,7 +8,7 @@ When connecting a Podman host to Portainer, there are a few different methods yo
 
 Regardless of the method you choose, there are some generic requirements you will need to meet. You will require:
 
-* CentOS 9 with the latest version of Podman 5.x installed and working on your Podman host. Other Podman versions and Linux distros may work but we currently only support the above. We recommend following the [official installation instructions](https://podman.io/docs/installation#installing-on-linux) for Podman.
+* The latest version of Podman 5.x or 6.x installed and working on your Podman host. Other Podman versions and Linux distros may work but we currently only support the above. We recommend following the [official installation instructions](https://podman.io/docs/installation#installing-on-linux) for Podman.
 * sudo or root access on your Podman host.
 
 The installation instructions also make the following assumptions about your environment:

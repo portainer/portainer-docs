@@ -4,8 +4,7 @@ Yes, Portainer does support Podman. Portainer manages Podman through Podman's Do
 
 Currently, support is limited to:
 
-* Podman running on CentOS Stream 9
-* Podman version 5
+* Podman versions 5 and 6
 * Podman running in rootful mode (as the root user)
 
 Additionally:
