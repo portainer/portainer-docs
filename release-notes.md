@@ -1,10 +1,116 @@
 # Release Notes
 
-## Release 3.2.0 STS <a href="#release-3.1.0-sts" id="release-3.1.0-sts"></a>
+## Release 3.2.0 STS <a href="#release-3.2.0-sts" id="release-3.2.0-sts"></a>
 
 December 10, 2026
 
+### Breaking Changes
 
+* **Custom templates now follow their access control, including for the user who created them.** A non-administrator who created a custom template no longer sees it in the templates list, and can no longer re-fetch it from Git, once its access control is set to administrators only, or restricted to other users or teams. Templates that are public, or shared with the user or one of their teams, work as before. Administrators and Edge administrators still see every custom template, and users whose role lets them update environment settings, such as Environment administrators, now see every template in the templates list too. To give a creator access again, an administrator adds the creator, or one of their teams, to the template's access control.
+* **Edge IDs can no longer contain path operators such as slashes.** An Edge agent whose Edge ID contains path operators is refused when it first connects, so no environment is created or associated for it; change the agent's `EDGE_ID` and redeploy it. Devices that were already associated before the upgrade keep connecting and deploying Edge stacks, but per-device configs matched by Edge ID are no longer applied to them, while configs matched by Edge group still are. Devices using the Edge ID that Portainer generates are not affected. To restore per-device configs on an affected device, re-add it as a new environment with an Edge ID that has no path operators.
+* **Git Helm stacks no longer accept `file://` chart dependencies that point outside the Git repository.** Kubernetes Git Helm stacks are rejected on create, update and redeploy, including GitOps updates, for both relative and absolute paths. Helm Edge stacks with an absolute path fail to deploy once the agent is updated. To fix an affected stack, vendor the dependency into the chart's `charts/` folder or pull it from a Helm repository.
+* **Consoles and shells can fail to open behind an HTTPS reverse proxy that rewrites the `Host` header.** If users reach Portainer over HTTPS through a reverse proxy that passes Portainer its own address as the `Host` header (for example nginx `proxy_pass` without `proxy_set_header Host $host`), console, attach and kubectl shell sessions no longer open in Chrome, Edge and other Chromium-based browsers, and Portainer logs `CSRF check failed: cookie-authenticated WebSocket upgrade`. Proxies that strip the `Origin` header break these sessions too, even with `CSRF_ALLOW_NO_ORIGIN`. Set `TRUSTED_ORIGINS` to the address users browse to, such as `https://portainer.example.com`, or forward the original `Host` header. Setups that already set `TRUSTED_ORIGINS` are not affected.
+* **Edge agent update schedules that use a private registry now need the agent image tag to match the target version exactly.** Creating or editing an update schedule, in the form or the API, now rejects an agent image tagged anything else, such as `3.2.0-custom`, `3.2.0-alpine` or `latest`, or with no tag or only a digest (`image@sha256:…`), all of which 3.1 accepted. The form only disables the save button without saying why. Schedules saved before the upgrade still run as saved, but can't be edited until their agent image uses the exact tag. If you mirror the agent image into your own registry, tag it with the exact version, for example `registry:5000/portainer/agent:3.2.0`, optionally pinned with a digest.
+
+### Deprecation notice
+
+* Deprecated the GET /gitops/sources/{id}/credential API endpoint. It still works in this release, but will be removed in a future release
+
+### Known issues
+
+* On Async Edge environments, an invalid update schedule date can be displayed when browsing a snapshot
+* kubectl port-forward fails with Portainer kubeconfig in some configurations
+
+**Known issues with Podman**
+
+* Support for only CentOS 9, Podman 5 rootful
+* It's not possible to add Podman environments via socket, when running a Portainer server on Docker (and vice versa)
+
+**Known issues with Talos clusters managed by Omni**
+
+* Loading Omni specific information in the Cluster Details view and configuring an existing Talos cluster is currently restricted to Portainer Admins. Environment Admins will get a forbidden error when attempting to do this. This only applies to Omni configuration, and does not affect authentication for any other functionality in the cluster
+
+### New in this release
+
+#### Security
+
+* Added enforcement of origin checks on cookie-authenticated WebSocket connections (container console, exec and attach, pod and kubectl shells). See `TRUSTED_ORIGINS` under Breaking Changes
+* Stopped forwarding the Portainer session cookie to the agent on console, exec, attach and pod shell connections
+* Restricted the temporary proxy used while deploying to agent environments to local connections
+* Restricted the post-login redirect to Portainer pages. Browser sessions can no longer open workload proxy, exec, attach, port-forward or WebSocket streams through Portainer's environment proxy
+* Upgraded `github.com/containerd/containerd/v2` to 2.2.10, fixing CVE-2026-95837 and CVE-2026-95839; `golang.org/x/net` to 0.62.0, fixing CVE-2026-78661; and `github.com/klauspost/compress` to 1.20.2, fixing CVE-2026-116591
+* Tightened the Content-Security-Policy so the Portainer UI only loads scripts and fonts from, and only sends network requests to, the Portainer server, and no longer loads any third-party scripts
+* Changed the agent to verify a caller's signature before trusting its public key. Portainer and the agent now log a warning at startup when `AGENT_SECRET` is not set
+* Added access control enforcement to custom template Git re-fetch
+* Hid stack webhook URLs from users who cannot update the stack
+* Upgraded session and kubeconfig tokens to be signed with HMAC-SHA384 instead of HMAC-SHA256, and the digest of newly created API keys from SHA-256 to SHA-384
+* Docker Compose stacks that declare a `provider` service are now rejected
+* Hid the Edge ID and Edge key of Edge environments from users who are not administrators or Edge administrators
+* Added enforcement of environment access when listing the registries bound to a Kubernetes environment's `default` namespace
+* Restricted the agent's own websocket routes through the Docker proxy to administrators
+* Changed the self-signed TLS certificates generated by Portainer and the Agent to use ECDSA P-384 keys (previously P-256 for Portainer and RSA-2048 for the Agent)
+* Added access control enforcement on container recreate
+* Added access control enforcement on the container GPU settings route
+* Added enforcement of destination environment access on stack migration
+* Added enforcement of stack and environment access on the stack image status check
+* Replaced raw Git server errors with short Portainer messages. The original error is written to the server log
+* Restricted add-on background scripts (service workers) to the add-on's own pages
+* Upgraded the d2k image Portainer installs to 1.3.2, fixing CVE-2026-78661 and CVE-2026-97045
+* Added enforcement of the correct environment type when calling environment proxy api routes
+* Changed environment permission checks to use only the request path
+* Hardened the activity and authentication logs: values are now escaped in syslog output so they can't break or forge messages, secrets inside lists and query strings are redacted, and CSV exports are protected against formula injection
+* Hardened Edge ID validation on Edge agent connections. On upgraded installs, we recommend enabling _Enforce use of Portainer generated Edge ID_ (Settings → Edge Compute), then deleting and recreating any Edge environment that has not yet completed its first connection. \[BE-13765]
+* Edge IDs that contain path operators are now rejected. See Breaking Changes
+* Git Helm stacks, the Git Helm dry run and Helm Edge stacks now reject `file://` chart dependencies outside the Git repository. See Breaking Changes
+* Closing an Edge tunnel now revokes its credentials
+* Restricted Podman's own API to administrators, so environment security settings now apply on Podman environments
+* Portainer now removes the service accounts, role bindings and scoped kubeconfigs it created when a Kubernetes environment is deleted, provided the cluster is reachable
+* Policies now reach an Edge environment only once it is trusted
+* Aligned Docker and agent operation permissions with the operation Docker actually runs
+* Restricted changing a Public resource control to a non-public one to administrators
+
+#### Features
+
+* Improved the performance of Kubernetes requests to Edge environments, including the namespace list and concurrent requests from several users
+* Added notes to the Edge Stack Environments tab: Pending environments show when the agent last checked in and whether the environment is down, and stacks with "Retry deployment" on say when a failing deployment's error will appear
+* Added a `Retrying` value (14) to the per-environment Edge Stack status returned by the API. Integrations that poll Edge Stack status should handle it
+* Added a "Retrying" Edge Stack environment status that shows the failing step and the latest error while a deployment with "Retry deployment" on is being retried. The Edge Stacks list shows the number of retrying environments, with their errors on hover
+* Added a Retry action to failed Edge update schedules that pre-fills a new schedule for the environments that didn't update
+* Added progress details to add-on installs, upgrades and uninstalls: what is happening, how long the operation has been running, and a warning when it takes longer than expected
+* Added the ability to drag folders from a source's file tree onto a GitOps workflow artifact, or onto the artifacts column to create a new artifact
+
+#### Bug Fixes
+
+* Fixed Kubernetes Edge Stacks that failed on an image pull reporting only `context deadline exceeded` instead of the pull error (e.g. `ErrImagePull` and the missing image)
+* Fixed Edge Stack errors showing raw Docker log frame bytes instead of readable container logs
+* Fixed remote Edge agent updates being marked failed after about 5 minutes when the image pull was slow, even though the update later succeeded. Updates now fail from the updater's own report, or after 30 minutes without progress. Schedules already showing this error turn successful once the agent reports the target version
+* Fixed creating a Kubernetes namespace with a registry selected sometimes leaving the namespace without access to that registry, while still reporting success
+* Fixed field labels in repeatable form rows rendering taller than the input beside them
+* Fixed external stacks on the Docker Stacks list all sharing the same ID, which could cause rows to be dropped or repeated
+* Removed a dead `html5shim.googlecode.com` script reference from the Portainer UI that could cause Chrome to flag Portainer as a dangerous site
+* Fixed Portainer crashing and restarting when several Git-based custom templates were fetched at the same time
+* Fixed the custom template edit page and deploy form failing to load for templates created or updated through the API without variables
+* Fixed the access control form saying no teams or users had been created when they existed but had no access to the environment; it now says so and links to the environment's access settings
+* Fixed Swarm stacks pulling images without registry credentials (tasks failing with `No such image`) when the registry URL saved in Portainer included a project path, such as `harbor.example.com/team-a`
+* Fixed the GitOps source polling interval field accepting day units (e.g. `7d`) that the server then rejected on save; the field now only accepts `h`, `m` and `s` (e.g. `168h`)
+* Fixed administrators being unable to show Docker Hub (anonymous) again after hiding it for all users, because its row disappeared from the Registries list
+* Fixed Swarm stack updates being marked as failed (e.g. `deployment failed: task: non-zero exit (137)`) when a service had an older failed task in its history, even though Swarm had applied the update (affects 2.44.0 and later)
+* Fixed Edge Stacks with "Pre-pull images" on and "Retry deployment" off retrying a failed image pull silently for up to a week. They now report the pull error on the first failure
+* Fixed remote Edge agent updates being reported as successful while the agent was still on a different version. The environment is now marked failed with the reported and target versions
+* Fixed Edge update and rollback schedules accepting an agent image whose tag didn't match the target version, which could silently downgrade agents. Such schedules are now rejected
+* Fixed one environment with a stuck remote update blocking new update schedules for its whole group. An environment with no update progress for 7 days can now be taken over by a new schedule
+* Fixed Edge update schedules being saved when the agent or updater image didn't exist in the selected registry, so the update failed on every device. Such schedules are now rejected with an error naming the missing image
+* Fixed upgrading an add-on from its Configuration tab keeping the previous chart version's default image tag, so the new version kept running the old image
+* Fixed the disabled Add new tooltip on GitOps Workflows giving no way to reach the Edge Compute settings. Portainer administrators now get a link, and Edge administrators are told to ask a Portainer administrator
+* Fixed the activity and authentication log keyword search treating the keyword as a regular expression, and the activity log CSV export ignoring the active filters
+* Fixed Kubernetes setup and registry policy Jobs ignoring the kubectl shell image setting, which stopped policies applying on air-gapped or mirrored installs
+* Fixed the Edge mTLS certificate details, both the global and the per-environment certificate, returning an empty response when the certificate used an Ed25519 or P-224 key
+* Fixed Helm Edge stacks silently loading a different values file when a `${PORTAINER_EDGE_GROUP}` path resolved to an edge group name containing `/`, `\` or `|`, or named `.` or `..`. Such names now fail the deploy with a clear error
+* Fixed `${PORTAINER_EDGE_GROUP}` resolving to a random edge group, or to a group the Edge stack does not target, when a device belonged to several edge groups. It now resolves to the first of the stack's edge groups that contains the device
+* Fixed Helm Edge stacks accepting names that are not valid Helm release names (underscores, a trailing `-`, or longer than 48 characters) and then failing to deploy on every environment. Such names are now rejected at creation
+* Fixed environment variables named `HELM_*` on a Kubernetes Edge stack changing how it deployed. They could turn a manifest stack into a Helm release, override the stack's Helm options, or make Git Helm stacks fail
+* Fixed stacks keeping a deleted registry selected, which made later redeploys and GitOps updates pull images without registry credentials (failing with `No such image` on nodes without a cached copy)
+* Fixed GitOps workflow artifacts declared with a file pattern (e.g. `nginx-*/compose.yaml`) showing a false "file not found" error status
 
 ## Release 3.1.0 STS <a href="#release-3.1.0-sts" id="release-3.1.0-sts"></a>
 
@@ -26,7 +132,7 @@ November 19, 2026
   * **Stacks created before the upgrade** are affected when they're updated or redeployed.
   * **Access outside their namespaces:** Operators, Helpdesk, Read-only and Standard users also lose access they previously had outside their namespaces, including to system namespaces.
   * **Read-only and Helpdesk users can no longer view secret values** in the UI or the API, or read secrets with kubectl or a kubeconfig. Helm release values, manifests and notes are hidden from them, and the helm CLI no longer works to list releases.
-  * **What to do:** for deployments that fail with “forbidden”, have an administrator deploy those resources, or grant the extra permissions in the cluster. For Read-only and Helpdesk users who need to read secrets, give them a role that allows it in that namespace, such as Standard user or Operator. See [Kubernetes roles and bindings](https://docs.portainer.io/advanced/kubernetes-roles-and-bindings) for the current roles and how to extend them.
+  * **What to do:** for deployments that fail with “forbidden”, have an administrator deploy those resources, or grant the extra permissions in the cluster. For Read-only and Helpdesk users who need to read secrets, give them a role that allows it in that namespace, such as Standard user or Operator. See [Kubernetes roles and bindings](advanced/kubernetes-roles-and-bindings.md) for the current roles and how to extend them.
 
 ### Known Issues <a href="#known-issues" id="known-issues"></a>
 
