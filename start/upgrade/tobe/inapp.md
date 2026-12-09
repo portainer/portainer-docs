@@ -6,16 +6,6 @@ To upgrade from Portainer Community Edition to Portainer Business Edition from w
 
 If you already have a license for Portainer Business Edition, paste it in the box and click **Start upgrade** to begin the upgrade process.
 
-If you do not currently have a license, click **Get a license** and fill out the form to receive a trial key.
-
-<figure><img src="../../../.gitbook/assets/2.17-upgrade-tobe-inapp-licenseform.png" alt=""><figcaption></figcaption></figure>
-
-Your trial key will be sent to the email address you provided and you will be returned to the license entry form.
-
-{% hint style="info" %}
-Your license should be sent automatically within a few minutes. If you have not received it please check your spam folders, or [get in touch with our team](mailto:success@portainer.io) if you have not received it in 24 hours.
-{% endhint %}
-
-<figure><img src="../../../.gitbook/assets/2.17-upgrade-tobe-inapp-licensesent.png" alt=""><figcaption></figcaption></figure>
+If you do not currently have a license, click **Get a license** to be taken to the Portainer website where you can apply for a license.
 
 When you receive your license, paste the key into the box and click **Start upgrade** to begin the upgrade process.
