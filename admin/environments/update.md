@@ -18,7 +18,11 @@ Clicking on the name of a schedule will take you to a details view of that sched
 
 <figure><img src="../../.gitbook/assets/2.32-environments-update-details.png" alt=""><figcaption></figcaption></figure>
 
-A failed update schedule will display a Retry button. Clicking Retry will create a new schedule based on the failed schedule, targeting only the environments that failed to update in the previous attempt.
+If an update schedule fails, a **Retry** icon appears next to it in the list. Clicking it opens a new update schedule pre-filled from the failed attempt, with the same Edge Groups and, if a registry was selected, the same registry and images. Review the details and click **Create Schedule** to save it. Portainer only updates environments whose agent is still below the target version, so environments that updated the first time are skipped. Retry is only available for update schedules, not rollbacks.
+
+An environment's update is only marked as successful when its agent reports the target version. If the update fails, the environment's details in the schedule show the reason the updater reported. If an environment stops reporting update progress, its update is marked as failed. It changes to successful if the agent later reports the target version.
+
+If an environment is retrying its update, the schedule's details view shows a **Retrying** badge along with the step being retried and the latest error.
 
 ## Schedule an update
 
@@ -36,9 +40,15 @@ To schedule an update, Portainer must have a snapshot of all the environments yo
 | Schedule date & time | <p>Select a date and time to schedule the update.<br>When upgrading from a version prior to 2.17, this field will be unavailable and the upgrade will take place immediately on creation of the schedule.</p> |
 | Registry             | If needed, you can select the registry to pull the updated Portainer Agent and portainer-updater images from. This functionality is useful if you are running in an airgapped environment.                    |
 | Agent Image          | If you need to use a different name for the Portainer Agent image you can specify it here. The image tag must exactly match the target version.                                                               |
-| Updater Image        | If you need to use a different name for the portainer-updater image you can specify it here. The image tag must exactly match the target version.                                                             |
+| Updater Image        | If you need to use a different name for the portainer-updater image you can specify it here.                                                                                                                  |
 
-The Agent Image and Updater Image fields are checked in the selected Registry when you click Create Schedule. If the images are not found in the registry, the schedule will be rejected. If the registry cannot be reached, a warning is logged.
+When you click **Create Schedule**, Portainer checks that the agent and updater images exist in the selected registry. If no registry is selected, it checks Docker Hub anonymously. If the registry reports that an image doesn't exist, the schedule is rejected. If Portainer can't reach the registry, it logs a warning and saves the schedule, because Edge agents often pull through a registry or mirror that the Portainer server can't reach.
+
+{% hint style="info" %}
+An environment can only be part of one active update at a time. If an environment in the selected Edge Groups is still being updated by another schedule, creating the new schedule fails with an error naming those environments and the schedule updating them.
+
+The exception is a stuck update: one where the environment has not checked in, or has not reported update progress, for 7 days after the update was due. The new schedule takes over a stuck update, and the earlier update is marked as failed with a note naming the schedule that replaced it.
+{% endhint %}
 
 <figure><img src="../../.gitbook/assets/2.32-environments-update-schedule-create.png" alt=""><figcaption></figcaption></figure>
 
@@ -61,8 +71,10 @@ To schedule a rollback, Portainer must have a snapshot of all the environments y
 | Version              | <p>Ensure the <strong>Rollback</strong> tab is selected, then select the version you want to roll back to from the dropdown.<br>This dropdown is only available when multiple rollback versions are available.</p> |
 | Schedule date & time | Select a date and time to schedule the rollback.                                                                                                                                                                   |
 | Registry             | If needed, you can select the registry to pull the Portainer Agent and portainer-updater images from. This functionality is useful if you are running in an airgapped environment.                                 |
-| Agent Image          | If you need to use a different name for the Portainer Agent image you can specify it here.                                                                                                                         |
+| Agent Image          | If you need to use a different name for the Portainer Agent image you can specify it here. The image tag must exactly match the version you are rolling back to.                                                   |
 | Updater Image        | If you need to use a different name for the portainer-updater image you can specify it here.                                                                                                                       |
+
+As with updates, Portainer checks that the agent and updater images exist in the selected registry when you click **Create Schedule**.
 
 <figure><img src="../../.gitbook/assets/2.32-environments-rollback-schedule-create.png" alt=""><figcaption></figcaption></figure>
 
