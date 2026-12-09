@@ -6,6 +6,8 @@ Non-admin users cannot access the catalog, install wizard, or detail view for ad
 
 To manage an installed add-on, navigate to **Add-ons** under Administration in the menu and click an add-on card to open its detail view. The header shows the current status and provides the available actions. Five tabs give full visibility into the add-on's state.
 
+During an install, upgrade or uninstall of an add-on, the header status will display the current state of the action as well as when the action was started. If an action is taking longer than expected, the status will update accordingly. You can see more detail on the action progress within the [Events](managing-an-installed-add-on.md#events) section.
+
 {% hint style="info" %}
 If an installed add-on can't authenticate back to Portainer - for example after a database restore - a **Repair credential** button will show under the listed add-on, giving you a one-click way to fix it without reinstalling.
 {% endhint %}

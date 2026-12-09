@@ -40,4 +40,4 @@ Click **Next** when you have completed the initial configuration.
 
 <figure><img src="../../.gitbook/assets/2.45-addons-setup-teams.png" alt=""><figcaption></figcaption></figure>
 
-Once you have complete both steps and click **Finish** to deploy the add-on.
+Once you have complete both steps and click **Finish** to deploy the add-on. You will be returned to the add-ons list page and will be able to view the progress of the installation, and can click into the [add-on's detail page](managing-an-installed-add-on.md) for more information including install status.
