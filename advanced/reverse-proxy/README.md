@@ -22,6 +22,10 @@ A common misconfiguration is a setup where the browser connects to the proxy ove
 
 CSRF protection is always enabled. Portainer uses Go's cross-origin protection, which primarily checks the `Sec-Fetch-Site` header (supported by all major browsers since 2023). For older browsers, it falls back to comparing the hostname in the `Origin` header against the `Host` header. Requests without either header are assumed to be same-origin or non-browser requests and are allowed. If the headers are present but don't match, the request is rejected with a 403.
 
+{% hint style="info" %}
+WebSockets (used by the console, exec, attach, kubectl shell and log streaming functionality as well as add-ons) check the `Origin` header against trusted origins (see below). Upgrades with no `Origin` header are refused.
+{% endhint %}
+
 When configuring your proxy, forward the full host as the browser sent it, including any non-standard port. In nginx, use `$http_host` rather than `$host`:
 
 <pre class="language-nginx" data-title="nginx"><code class="lang-nginx"><strong>proxy_set_header Host $http_host;
