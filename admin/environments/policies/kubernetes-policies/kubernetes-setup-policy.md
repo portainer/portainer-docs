@@ -4,6 +4,10 @@ Define a policy by configuring cluster settings, resources, and deployment optio
 
 To create a Kubernetes setup policy, in the menu, under **Environment-related**, select **Policies** then select **Create policy**. From the policy type list, navigate to the **Kubernetes** > **Setup** section, select either a [predefined template](kubernetes-setup-policy.md#policy-templates) or the **Custom** policy, then select **Continue** to begin configuring the policy.
 
+{% hint style="info" %}
+This policy runs a Job that uses the kubectl-shell image.
+{% endhint %}
+
 | Field/Option                                            | Overview                                                                                                                                                                                                                                                                                                                                     |
 | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Name                                                    | Define a name for this policy.                                                                                                                                                                                                                                                                                                               |

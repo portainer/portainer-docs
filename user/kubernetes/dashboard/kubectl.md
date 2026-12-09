@@ -5,7 +5,7 @@ Although the Portainer UI provides access to a lot of Kubernetes functionality, 
 To access the shell, select **kubectl shell** from the menu. Once the shell loads, you can run `kubectl` and `helm` commands as needed.
 
 {% hint style="warning" %}
-As of version 2.45.4 LTS / 3.1 STS, `curl` is no longer included in the kubectl shell, to reduce its exposure to CVEs. Use `wget` for simple HTTP(S) requests instead, for example `wget -qO- https://example.com`.
+As of version 2.45.4 LTS / 3.1 STS, `curl` is no longer included in the kubectl shell, to reduce its exposure to CVEs. Use `wget` for simple HTTP(S) requests instead, for example `wget -qO- https://example.com`. If you need additional tools in the shell, or need to pull the image from your own registry, an administrator can set a custom image with the `--kubectl-shell-image` flag.
 {% endhint %}
 
 <figure><img src="../../../.gitbook/assets/2.33-kube-shell.gif" alt=""><figcaption></figcaption></figure>
