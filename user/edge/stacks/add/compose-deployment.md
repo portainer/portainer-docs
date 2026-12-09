@@ -193,6 +193,8 @@ If your stack requires access to images in private registries, you can specify w
 
 By default, Docker will start containers within the stack that it already has images for, while at the same time pulling any other images it needs from the upstream registries. In some cases you may want to wait until all of the needed images are pulled to the device before starting the stack. To do this, enable the **Pre-pull images** toggle. This can also help to avoid issues when some images in a stack are unable to be pulled, leading to an incomplete or partial deployment.
 
+If an image can't be pulled, the agent only retries the pull when **Retry deployment** is enabled, and only for the **Retry for** period. With **Retry deployment** off, a failed pre-pull fails the deployment straight away.
+
 <figure><img src="../../../../.gitbook/assets/2.18-edge-stacks-prepull.png" alt=""><figcaption></figcaption></figure>
 
 #### Retry deployment
@@ -201,7 +203,7 @@ If a deployment of an Edge Stack fails (for example if the remote Edge environme
 
 <figure><img src="../../../../.gitbook/assets/2.25.0-edge-stacks-retry-deployment.png" alt=""><figcaption></figcaption></figure>
 
-When the time selected in **Retry for** is reached, Portainer will stop retrying and the Edge Stack will be given a "failed" status.
+While Portainer is retrying, the environment shows a **Retrying** status on the stack's **Environments** tab, along with the latest error and when that error becomes final. When the time selected in **Retry for** is reached, Portainer will stop retrying and the environment will be given a "failed" status, with the error from the last attempt shown. See [Edge Stacks](../) for details.
 
 ### Update configurations
 
