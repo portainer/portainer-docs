@@ -44,7 +44,7 @@ December 10, 2026
 * Changed the agent to verify a caller's signature before trusting its public key. Portainer and the agent now log a warning at startup when `AGENT_SECRET` is not set
 * Added access control enforcement to custom template Git re-fetch
 * Hid stack webhook URLs from users who cannot update the stack
-* Upgraded session and kubeconfig tokens to be signed with HMAC-SHA384 instead of HMAC-SHA256, and the digest of newly created API keys from SHA-256 to SHA-384
+* Changed session and kubeconfig tokens to be signed with HMAC-SHA384 instead of HMAC-SHA256. Kubeconfig files issued before the upgrade keep working, and a KubeSecretKey set through PUT /settings must now be at least 48 bytes
 * Docker Compose stacks that declare a `provider` service are now rejected
 * Hid the Edge ID and Edge key of Edge environments from users who are not administrators or Edge administrators
 * Added enforcement of environment access when listing the registries bound to a Kubernetes environment's `default` namespace
