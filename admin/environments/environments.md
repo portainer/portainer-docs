@@ -22,6 +22,10 @@ To remove an environment, check the box next to the environment to remove and cl
 This action cannot be reversed, so proceed with caution!
 {% endhint %}
 
+{% hint style="info" %}
+Removing a Kubernetes environment will delete this Portainer instance's user ServiceAccounts, invalidating their tokens and existing kubeconfig files. It will also remove those users from RoleBindings and ClusterRoleBindings and delete any binding left with no users. The agent's own ServiceAccount and objects created by other Portainer instances are left alone.
+{% endhint %}
+
 ## Manage access to environments <a href="#manage-access" id="manage-access"></a>
 
 {% hint style="warning" %}

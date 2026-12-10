@@ -9,6 +9,10 @@ Currently, only custom registry policies can be created. Future improvements to 
 {% endhint %}
 
 {% hint style="info" %}
+This policy runs a Job that uses the kubectl-shell image.
+{% endhint %}
+
+{% hint style="info" %}
 When registry access is added to a namespace, Portainer creates a registry secret and adds it to the default [Service Account](../../../../user/kubernetes/more-resources/service-accounts.md) as an imagePullSecret, allowing Pods in the namespace to pull images from the private registry automatically. When registry access is removed, Portainer deletes the registry secret and removes it from the default Service Account while retaining any other existing imagePullSecrets.
 {% endhint %}
 

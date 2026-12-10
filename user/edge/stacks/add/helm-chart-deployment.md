@@ -88,6 +88,10 @@ Once a chart is selected, Portainer will automatically import the `values.yaml` 
 
 <figure><img src="../../../../.gitbook/assets/2.41-helm-deply-edge-stack.png" alt=""><figcaption></figcaption></figure>
 
+{% hint style="warning" %}
+When using Git-based Helm charts, local `file://` dependencies in `Chart.yaml` or `requirements.yaml` must resolve inside the cloned repository, whether the path is relative or absolute. Create, Git redeploy, auto-update/webhook and dry run will reject charts that do not meet this requirement with `Invalid Helm chart dependency`.
+{% endhint %}
+
 ## Additional settings
 
 ### Install options

@@ -14,6 +14,10 @@ To create a Kubernetes RBAC policy, select **Policies** under **Environment-rela
 Currently, only custom RBAC policies can be created. Future improvements to the policies feature will introduce policy templates.
 {% endhint %}
 
+{% hint style="info" %}
+This policy runs a Job that uses the kubectl-shell image.
+{% endhint %}
+
 | Field/Option       | Overview                                                                                                                                                                                                                                                                                                          |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Name               | Define a name for this policy.                                                                                                                                                                                                                                                                                    |

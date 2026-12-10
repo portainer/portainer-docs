@@ -19,6 +19,10 @@ Use the provided fields to enter the details of your Git repository containing y
 
 <figure><img src="../../../../.gitbook/assets/2.43-helm-chart-repo.png" alt=""><figcaption></figcaption></figure>
 
+{% hint style="warning" %}
+When using Git-based Helm charts, local `file://` dependencies in `Chart.yaml` or `requirements.yaml` must resolve inside the cloned repository, whether the path is relative or absolute. Create, Git redeploy, auto-update/webhook and dry run will reject charts that do not meet this requirement with `Invalid Helm chart dependency`.
+{% endhint %}
+
 #### Automatic updates
 
 Enabling **GitOps updates** gives Portainer the ability to update your application automatically, either by polling the repository at a defined interval for changes or by using a webhook to trigger an update.

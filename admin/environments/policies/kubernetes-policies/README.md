@@ -2,6 +2,10 @@
 
 The following section describes the details of creating a policy for Kubernetes environments.
 
+{% hint style="info" %}
+Policy jobs run the kubectl-shell image in order to perform their tasks. If you are operating in an airgapped environment or don't otherwise have access to pull the kubectl-shell image from the public image repository, you can use the `--kubectl-shell-image` CLI flag to specify the image to use.
+{% endhint %}
+
 {% content-ref url="kubernetes-rbac-policy.md" %}
 [kubernetes-rbac-policy.md](kubernetes-rbac-policy.md)
 {% endcontent-ref %}

@@ -2,6 +2,114 @@
 
 The following release notes are for the **Business Edition** of Portainer. For **Community Edition** release notes, refer to the [GitHub releases page](https://github.com/portainer/portainer/releases).
 
+## Release 2.45.5 LTS <a href="#release-2.45.5-lts" id="release-2.45.5-lts"></a>
+
+December 10, 2026
+
+### Breaking changes
+
+* **Custom templates now follow their access control, including for the user who created them.** In CE and BE, a non-administrator who created a custom template no longer sees it in the templates list, and can no longer re-fetch it from Git, once its access control is set to administrators only, or restricted to other users or teams. Templates that are public, or shared with the user or one of their teams, work as before. Administrators still see every custom template. In BE, so do Edge administrators, and users whose role lets them update environment settings, such as Environment administrators, now see every template in the templates list too. To give a creator access again, an administrator adds the creator, or one of their teams, to the template's access control
+* **Consoles and shells can fail to open behind an HTTPS reverse proxy that rewrites the `Host` header.** In CE and BE, if users reach Portainer over HTTPS through a reverse proxy that passes Portainer its own address as the `Host` header (for example nginx `proxy_pass` without `proxy_set_header Host $host`), console, attach and kubectl shell sessions no longer open in Chrome, Edge and other Chromium-based browsers, and Portainer logs `CSRF check failed: cookie-authenticated WebSocket upgrade`. Proxies that strip the `Origin` header break these sessions too, even with `CSRF_ALLOW_NO_ORIGIN`. Set `TRUSTED_ORIGINS` to the address users browse to, such as `https://portainer.example.com`, or forward the original `Host` header. Setups that already set `TRUSTED_ORIGINS` are not affected
+* **Edge agent update schedules that use a private registry now need the agent image tag to match the target version exactly.** In BE, creating or editing an update schedule, in the form or the API, now rejects an agent image tagged anything else, such as `2.45.5-custom`, `2.45.5-alpine` or `latest`, or with no tag or only a digest (`image@sha256:…`), all of which 2.45.4 accepted. The form only disables the save button without saying why. Schedules saved before the upgrade still run as saved, but can't be edited until their agent image uses the exact tag. If you mirror the agent image into your own registry, tag it with the exact version, for example `registry:5000/portainer/agent:2.45.5`, optionally pinned with a digest
+* **Git Helm stacks no longer accept `file://` chart dependencies that point outside the Git repository.** In BE, Kubernetes Git Helm stacks are rejected on create, update and redeploy, including GitOps updates, for both relative and absolute paths. Helm Edge stacks with an absolute path fail to deploy once the agent is updated. To fix an affected stack, vendor the dependency into the chart's `charts/` folder or pull it from a Helm repository \[BE-13682]
+* **Edge IDs can no longer contain path operators such as slashes.** In CE and BE, an Edge agent whose Edge ID contains path operators is refused when it first connects, so no environment is created or associated for it; change the agent's `EDGE_ID` and redeploy it. Devices that were already associated before the upgrade keep connecting and deploying Edge stacks. In BE, per-device configs matched by Edge ID are no longer applied to those devices, while configs matched by Edge group still are; to restore them, re-add the device as a new environment with an Edge ID that has no path operators. Devices using the Edge ID that Portainer generates are not affected
+
+### Known issues
+
+* On Async Edge environments, an invalid update schedule date can be displayed when browsing a snapshot
+* kubectl port-forward fails with Portainer kubeconfig in some configurations
+
+#### Known issues with Podman
+
+* Podman 5 and 6 are supported in rootful mode only
+* Auto onboarding a Podman environment defaults to "Standard" and not "Podman"
+* It’s not possible to add Podman environments via socket, when running a Portainer server on Docker (and vice versa)
+* On Podman 6, a stack deployed from a Git repository with relative path volumes deploys, but its stack details page shows no containers
+
+#### Known issues with Talos clusters managed by Omni (BE only)
+
+* Loading Omni specific information in the Cluster Details view and configuring an existing Talos cluster is currently restricted to Portainer Admins. Environment Admins will get a forbidden error when attempting to do this. This only applies to Omni configuration, and does not affect authentication for any other functionality in the cluster.
+
+### New in this release
+
+#### Security
+
+* Changed environment permission checks to use only the request path
+* Changed permission checks to use the decoded request path, so percent-encoding a character in a proxy path or Portainer API route can no longer turn an operation the user's role denies into an allowed one. Image, plugin and distribution names containing a slash now match the right operation
+* Restricted the Docker, Kubernetes and Azure proxy routes to environments of the matching type, returning 400 otherwise. Users can no longer send Docker requests through the Kubernetes route to get around their role, or use a kubeconfig token against a Docker environment
+* Updating an RBAC policy now resets the RoleBindings in every namespace it grants, so removed users and teams lose access. An install and upgrade hook also removes RoleBindings left from legacy per-namespace access in namespaces the policy no longer grants
+* When a Kubernetes environment is deleted, Portainer now removes the user ServiceAccounts, RoleBindings, ClusterRoleBindings and scoped kubeconfigs it created, provided the cluster is reachable
+* Policies now reach an Edge environment only once it is trusted
+* Changed new API keys to be stored as SHA-384 digests instead of SHA-256. Existing API keys keep working without being regenerated
+* Added enforcement of origin checks on cookie-authenticated WebSocket connections. Console, exec, attach and shell WebSocket upgrades that use the session cookie must now carry an `Origin` that is the Portainer origin or a trusted origin (`TRUSTED_ORIGINS`), and get 403 otherwise. Connections authenticated with an API key are unchanged
+* Stopped forwarding the Portainer session cookie to the agent on console, exec, attach and shell connections to Agent and Edge Agent environments
+* Added access control enforcement on container recreate
+* Added enforcement of target environment access on stack migration. `POST /api/stacks/{id}/migrate` now returns 403 unless the user can access the target environment and manage stacks on it, and the legacy `endpointId` query parameter is ignored. In BE, `GET /api/stacks/{id}/images_status` now also checks environment and stack access
+* Added access control enforcement to custom template Git re-fetch
+* Stopped returning Edge credentials to users who are not administrators (in BE, administrators or Edge administrators). `GET /endpoints` and `GET /endpoints/{id}` now return an empty `EdgeKey` and `EdgeID` as `[REDACTED]` to them, and ignore sorting by `EdgeID`. In BE, `PUT /endpoints/{id}` and `PUT /endpoints/{id}/settings` responses are masked the same way and no longer include Azure credentials
+* Hid stack webhook IDs from users who cannot update the stack. `GET /api/stacks`, and in BE also `GET /api/stacks/{id}`, now return an empty webhook to these users
+* Restricted the workflows listed for a GitOps source to those the user can access. `GET /api/gitops/sources/{id}/workflows` now drops stacks on environments, Docker resources or Kubernetes namespaces the user cannot access, and in BE shows edge stack workflows only to administrators and edge administrators
+* Replaced raw Git errors with short messages (authentication failed, access denied, repository not found, untrusted TLS certificate or repository unreachable) in GitOps file preview and connection test, Git stack deployments and other Git lookups. The original error is logged
+* Git Helm stacks, the Git Helm dry run and Helm Edge stacks now reject `file://` chart dependencies outside the Git repository. See Breaking Changes \[BE-13682]
+* Tightened the UI's Content Security Policy: scripts, stylesheets, fonts and connections now load only from Portainer itself, frames and plugins are blocked, and images can still load from any HTTP or HTTPS host. In CE, Get a license opens portainer.io in a new tab instead of an embedded form. `--no-csp` still turns the policy off
+* Hardened Edge ID validation on Edge agent connections. On upgraded installs, we recommend enabling _Enforce use of Portainer generated Edge ID_ (Settings → Edge Compute), then deleting and recreating any Edge environment that has not yet completed its first connection. \[BE-13765]
+* Added access control enforcement on the container GPU settings route
+* Restricted Podman's own API to administrators, so environment security settings now apply on Podman environments
+* Docker Compose stacks that declare a `provider` service are now rejected
+* Restricted the post-login redirect to Portainer pages. Browser sessions can no longer open workload proxy, exec, attach, port-forward or WebSocket streams through Portainer's environment proxy
+* Restricted the agent's own websocket routes through the Docker proxy to administrators
+* Added enforcement of environment access when listing the registries bound to a Kubernetes environment's `default` namespace
+* Changed the agent to verify a caller's signature before trusting its public key. Portainer and the agent now log a warning at startup when `AGENT_SECRET` is not set
+* Restricted changing a Public resource control to a non-public one to administrators
+* Closing an Edge tunnel now revokes its credentials
+* Edge IDs that contain path operators are now rejected. See Breaking Changes
+* Changed the Kubernetes agent to act as its own service account only for requests Portainer signs as administrator, internal or kubectl shell work (and node shell work in BE), and to refuse requests with neither a signed reason nor a user token. Shell requests can only exec into Portainer's own shell pods. This needs both Portainer and the agent on 2.45.5, and Portainer logs a warning for each older agent
+* Changed session and kubeconfig tokens to be signed with HMAC-SHA384 instead of HMAC-SHA256. Kubeconfig files issued before the upgrade keep working, and a `KubeSecretKey` set through `PUT /settings` must now be at least 48 bytes
+* Changed the self-signed TLS certificates that Portainer and the agent generate to use ECDSA P-384 keys, replacing P-256 on the server and RSA-2048 on the agent. Existing server certificates are kept, while non-Edge agents generate a new one at every start
+* Updated kubectl in the kubectl shell image to v1.37.3, fixing CVE-2026-56857 (Critical), CVE-2026-56866, CVE-2026-78659, CVE-2026-78660, CVE-2026-78667, CVE-2026-78669, CVE-2026-94439, CVE-2026-94440, CVE-2026-97031 and CVE-2026-97032 (High). Upgraded installs get it once the kubectl shell image is set to `portainer/kubectl-shell:2.45.5`
+* Updated Helm in the kubectl shell image to v4.3.3, taking its Go toolchain to 1.27.4 and `golang.org/x/net` to 0.62.0, fixing CVE-2026-78661 (High), CVE-2026-97045, CVE-2026-97054 and CVE-2026-111943 (Medium)
+* Rebuilt the kubectl shell image on Alpine 3.25 with OpenSSL 3.5.10, fixing CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482, CVE-2026-124709, CVE-2026-84786, CVE-2026-88823, CVE-2026-95691, CVE-2026-95692 (High), CVE-2026-120666, CVE-2026-84785 and CVE-2026-88822 (Medium)
+* Updated `github.com/containerd/containerd/v2` to 2.2.10, fixing CVE-2026-95837, CVE-2026-95839 (High), CVE-2026-53493, CVE-2026-53495 and CVE-2026-95838 (Medium)
+* Updated `golang.org/x/net` to 0.62.0, fixing CVE-2026-78661 (High) and CVE-2026-97045 (Medium)
+* Updated `github.com/klauspost/compress` to 1.20.2, fixing CVE-2026-116591 (High)
+* Updated `github.com/containerd/containerd` to 1.7.36, fixing CVE-2026-53493, CVE-2026-53495 and CVE-2026-95838 (Medium)
+* Updated `github.com/moby/sys/user` to 0.4.1, fixing CVE-2026-61801 (Medium)
+* Updated `go.opentelemetry.io/otel` to 1.47.0, fixing CVE-2026-128085, CVE-2026-128086 (Medium) and CVE-2026-81870 (Low)
+* Updated Go to 1.26.11, fixing CVE-2026-97054 (Medium)
+
+#### Features
+
+* Added a Retry action to failed remote update schedules. It opens a new schedule with the same edge groups and private registry images, which updates only the environments still below the target version
+* Added a note to the Error column of an Edge stack's Environments tab while Retry deployment is on, giving the time by which a failing deployment will show its error, or saying the retry period has ended. Pending environments in a staggered rollout also mention waiting for their turn
+* Improved Kubernetes UI response times, mainly for Edge environments on high-latency links. Edge requests no longer check the tunnel before every call and reuse more idle connections, namespace and application lists fetch their resources in parallel, and one user's token fetch no longer holds up users whose token is cached
+* Added a note under Pending environments on an Edge stack's Environments tab saying it is waiting for the agent, with the agent's last check-in and whether the environment is down. Long errors in that table now show two lines with Show more
+
+#### Bug Fixes
+
+* Fixed one Edge environment stuck on a remote update blocking every later update schedule that covers it. A new or edited schedule now takes over updates with no progress for 7 days, and a remaining conflict returns 409 naming the blocking environments and schedules instead of 500
+* Fixed remote Edge agent updates showing as successful while the agent stayed on its old version. For standard and async agents, an update now succeeds only when the agent reports the schedule's target version, and otherwise fails at once with a reason naming both versions
+* Fixed remote Edge agent updates on slow links failing after a fixed wait and leaving updater containers behind. An update now fails only when the updater reports an error, with its reason, or goes 30 minutes without reporting, and still succeeds if the agent later reports the target version
+* Fixed update schedules silently deploying a different Edge agent version from the target when the agent image tag didn't match it. Creating or editing a schedule, in the API and the form, now rejects an agent image whose tag isn't exactly the target version
+* Fixed update schedules with a missing agent or updater image failing on every device. Creating or editing a schedule now checks both images in their registry and rejects it if the registry reports either one missing or denied; an unreachable registry only logs a warning
+* Fixed `${PORTAINER_EDGE_GROUP}` resolving to a random edge group, or to a group the Edge stack does not target, when a device belonged to several edge groups. It now resolves to the first of the stack's edge groups that contains the device \[BE-13684]
+* Fixed environment variables named `HELM_*` on a Kubernetes Edge stack changing how it deployed. They could turn a manifest stack into a Helm release, override the stack's Helm options, or make Git Helm stacks fail \[BE-13674]
+* Fixed Helm Edge stacks accepting names that are not valid Helm release names (underscores, a trailing `-`, or longer than 48 characters) and then failing to deploy on every environment. Such names are now rejected at creation \[BE-13673]
+* Fixed the setup and registry Kubernetes policy Jobs ignoring the `KubectlShellImage` setting, so mirrors and air-gapped installs can redirect the image. An empty or stock `portainer/kubectl-shell` tag follows the running version, FIPS mode uses the `-fips` image, and Edge environments pick up a change on their next poll
+* Fixed Edge stacks with Pre-pull images on, or redeployed with Re-pull image, silently retrying a failed image pull when Retry deployment is off. The environment now shows the pull error at once, while agent update stacks keep retrying the pull
+* Fixed Edge mTLS certificate details failing to load in Edge Compute settings and on an Edge environment's mTLS certificate page when the server, CA or agent certificate used an Ed25519 key or an ECDSA curve such as P-224
+* Fixed Swarm stack updates being marked as failed (e.g. `deployment failed: task: non-zero exit (137)`) when a service had an older failed task in its history, even though Swarm had applied the update (affects 2.44.0 and later) \[BE-13469]
+* Fixed creating a Kubernetes namespace with a registry selected sometimes leaving the namespace without the registry while reporting success. Granting a registry now waits up to 10 seconds for the namespace's `default` service account, and the namespace form shows an error if a registry or ingress controller update fails
+* Fixed the Portainer server crashing when several custom template git fetches ran at the same time
+* Fixed Swarm stacks pulling images without registry credentials (tasks failing with `No such image`) when the registry URL saved in Portainer included a project path, such as harbor.example.com/team-a \[BE-13748]
+* Fixed UI controls sharing the same id. On pages with two tables, such as Team details, clicking one table's "Items per page" label no longer changes the other table, and external stacks on the Stacks list each get their own id instead of `external-stack_NaN`
+* Removed a dead `html5shim.googlecode.com` script reference from the Portainer web page, which could make Chrome flag Portainer instances as dangerous
+* Fixed the Kubernetes applications list showing a Deployment once per ReplicaSet when pods from an earlier rollout were still in the cluster. Each Deployment is now listed once, built from its current pods
+* Fixed Kubernetes Edge stacks whose image can't be pulled reporting only `failed to wait for status: context deadline exceeded`. The error now adds why containers are still waiting, such as `ImagePullBackOff` with the image, listing up to three distinct reasons
+* Fixed custom templates created or updated through the API without `Variables` showing a blank page when opened to deploy or edit them. Portainer now treats missing template variables as an empty list
+* Fixed the GitOps source fetch interval accepting day units such as `7d`, which the server then rejected on save. The field, and in BE the Edge stack Helm timeout, now accepts units up to hours only, for example `168h`
+* Fixed Edge Stack errors showing raw Docker log frame bytes instead of readable container logs
+* Fixed field labels in repeatable form rows rendering taller than the input beside them
+
 ## Release 2.45.4 LTS <a href="#release-2.45.4-lts" id="release-2.45.4-lts"></a>
 
 November 19, 2026
