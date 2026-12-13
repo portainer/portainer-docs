@@ -11,7 +11,9 @@ The crucial points are:<br>
 * The CVSS score shouldn't be considered alone - the elements that made up the score are important.
 * CVEs can be opened against any piece of software.
 * Portainer takes CVEs reported against our product very seriously.
-* For CVEs with a score above 7.0 (High and Critical vulnerabilities) we aim to provide a patched version of Portainer within 12 weeks.
+* For vulnerabilities scored CVSS 7.5 or above in Portainer's own code, we aim to release a patched version of Portainer within 12 weeks.
+* For vulnerabilities scored CVSS 7.5 or above in a third-party dependency, within 5 business days of the upstream fix becoming available we either release a patch or publish our assessment, interim mitigation and expected fix date.
+* These timelines apply to all supported Business Edition releases, including Portainer 2.45 LTS during its extended support period.
 * Many reported CVEs in Portainer are actually in third-party binaries, which can slow down fix timeframes.
 * Some CVEs are submitted without enough information, and we can (and have) mark these as disputed.
 
@@ -39,19 +41,23 @@ Once you have identified a piece of software you are using that has an open CVE,
 
 CVEs can be reported against any piece of software, including Portainer. If we get a report of a CVE in our code, we take it extremely seriously.
 
-Our first step is to look at the CVSS score and the elements that make up that score, as mentioned above. This helps us identify what action we need to take, and how quickly. We aim to adhere to the following timelines when resolving CVEs:
+Our first step is to look at the CVSS score and the elements that make up that score, as mentioned above. This helps us identify what action we need to take, and how quickly. We aim to meet the following timelines:
 
-| **CVSS Score**            | **Resolution time**           |
-| ------------------------- | ----------------------------- |
-| High and Critical (> 7.0) | Within 12 weeks of disclosure |
-| Medium (> 4.0 and < 7.0)  | Within 6 months of disclosure |
-| Low (< 4.0)               | Time permitting               |
+| Where the vulnerability is | CVSS Score   | Resolution time                                                                                                                                       |
+| -------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Portainer's own code       | 7.5 or above | Within 12 weeks of being notified                                                                                                                     |
+| Portainer's own code       | 4.0 to 7.4   | Within 6 months of being notified                                                                                                                     |
+| Portainer's own code       | Below 4.0    | Time permitting                                                                                                                                       |
+| Third-party dependency     | 7.5 or above | Within 5 business days of the upstream fix becoming available, we release a patch or publish our assessment, interim mitigation and expected fix date |
+| Third-party dependency     | Below 7.5    | In our quarterly patch releases                                                                                                                       |
+
+These timelines apply to vulnerabilities confirmed by Portainer, with severity assessed by Portainer under our [security policy](../../advanced/security.md), in Portainer Business Edition releases that are within their support lifecycle. This includes Portainer 2.45 LTS during its [extended support period](../../start/lifecycle.md#extended-support-for-2.45-lts), when it receives security fixes only.
 
 It's important to note that it is common for a CVE to be privately disclosed to the software vendor ahead of time, especially in the case of high severity vulnerabilities, so that the vendor can resolve the issue in a patch before it becomes public.
 
-The next step we take is to identify whether the reported vulnerability is with Portainer itself, or one of the third-party binaries that we bundle in order to provide some of our functionality. Many of the CVEs that are reported against the Portainer image are not actually issues with Portainer itself, and are instead CVES in those third-party binaries (for example the Docker client, kubectl, or Helm). When this happens, we are at the mercy of the providers of those third-party binaries to resolve the CVEs within their product before we can bundle a patched version and release a new version of Portainer with it included. For popular binaries provided by large organizations this can be quick, but when dependencies are provided by smaller companies or are community-supported, this can extend the fix timelines. In fact, we have in the past had to entirely replace dependencies in Portainer because the library provider would not issue a fix within an acceptable timeframe.
+The next step we take is to identify whether the reported vulnerability is with Portainer itself, or one of the third-party binaries that we bundle in order to provide some of our functionality. Many of the CVEs that are reported against the Portainer image are not actually issues with Portainer itself, and are instead CVES in those third-party binaries (for example the Docker client, kubectl, or Helm). When this happens, we are at the mercy of the providers of those third-party binaries to resolve the CVEs within their product before we can bundle a patched version and release a new version of Portainer with it included. For popular binaries provided by large organizations this can be quick, but when dependencies are provided by smaller companies or are community-supported, this can extend the fix timelines. In fact, we have in the past had to entirely replace dependencies in Portainer because the library provider would not issue a fix within an acceptable timeframe. When an upstream fix is not yet available, is not compatible with the Portainer release, or the dependency is end of life, we publish our assessment and any mitigation instead of a patch, and release the patch when it is ready. If a reported vulnerability does not affect Portainer, we say so in an advisory, the release notes, or our documentation.
 
-Based on the CVSS score and exploitability of the CVE, as well as whether it affects Portainer directly or bundled third-party software, we will then determine a course of action. High severity CVEs will be tackled in patch releases, and we recommend that you keep Portainer up to date in order to keep yourself as protected as possible. You can find our [release dates](../../start/requirements-and-prerequisites.md) and our [release notes](../../release-notes.md) in our documentation. Lower severity CVEs may wait to be resolved until a new major version.
+Based on the CVSS score and exploitability of the CVE, as well as whether it affects Portainer directly or bundled third-party software, we will then determine a course of action. High severity CVEs will be tackled in patch releases, and we recommend that you keep Portainer up to date in order to keep yourself as protected as possible. You can find our [release dates and support lifecycle](../../start/lifecycle.md) and our [release notes](../../release-notes.md) in our documentation. Lower severity vulnerabilities in Portainer's own code may be resolved in a later release, within the timelines above.
 
 One final important note: The CVE system has little enforced validation of reports. The responsibility is on the CVE submitter to ensure they have properly validated the vulnerability as existing and for the report to have accurate and detailed information on the vulnerability. This can result in some [very unhelpful CVEs](https://www.cvedetails.com/cve/CVE-2021-41874/) that provide little to no information on the apparent exploit, making it very hard or impossible for us to identify and fix the issue. When this happens to Portainer, as the vendor we can mark the CVE as "disputed" but it will still appear open and public.
 
