@@ -6,14 +6,14 @@ Portainer collects no behavioural product analytics. Business Edition instances 
 
 We scan our published container images for known vulnerabilities as part of our release process, and we act on issues reported through the responsible-disclosure process at the end of this page.
 
-### **Our security model** <a href="#id-12d3c979-39ea-4cb5-a6ed-0af99a430878" id="id-12d3c979-39ea-4cb5-a6ed-0af99a430878"></a>
+### **Our security model**
 
 Portainer is a management plane in front of Docker, Swarm, and Kubernetes. We operate a **shared-responsibility model**, and the line between the two sides is what defines a vulnerability:
 
 * **Portainer's responsibility - our controls work as documented.** Every request is checked against your access rules and governance policies before it proceeds, including requests Portainer proxies to the Docker and Kubernetes APIs on a caller's behalf. A request that should be denied but is allowed through is a defect in Portainer, and we fix it as a vulnerability.
 * **Your responsibility - configuration and exposure.** You own the roles and policies you define, how permissive you leave those settings, and whether and how you expose Portainer to the network. Within the access you grant, Portainer does not restrict what Docker or Kubernetes themselves allow an authorized user to do.
 
-### **Working as intended** <a href="#d75091b4-a9f3-4e2e-a694-79f356e1139b" id="d75091b4-a9f3-4e2e-a694-79f356e1139b"></a>
+### **Working as intended**
 
 The following are features behaving as designed, not vulnerabilities to patch. Each is resolved by the operator, not by a code change:
 
@@ -25,7 +25,7 @@ The following are features behaving as designed, not vulnerabilities to patch. E
 
 The test in every case: does the report demonstrate a bypass of a Portainer control - not merely that Docker, Kubernetes, or a permissive setting allows powerful behaviour? If you are unsure which side of the line a finding falls on, report it anyway.
 
-### **Hardening and exposing Portainer safely** <a href="#id-74798368-63bb-4b7b-9022-ecab060c5030" id="id-74798368-63bb-4b7b-9022-ecab060c5030"></a>
+### **Hardening and exposing Portainer safely**
 
 Running Portainer securely - especially if you expose it - combines Portainer's own settings with standard deployment practice. Start here:
 
@@ -38,6 +38,6 @@ Running Portainer securely - especially if you expose it - combines Portainer's 
 
 For the architecture behind this model, see the [Portainer architecture guide](https://architecture.portainer.io/).
 
-### **Reporting a vulnerability** <a href="#id-25a5037b-f7dc-4189-abb5-07decfd426c5" id="id-25a5037b-f7dc-4189-abb5-07decfd426c5"></a>
+### **Reporting a vulnerability**
 
 For details on reporting a Portainer vulnerability, see the FAQ [How do I report a security vulnerability?](https://docs.portainer.io/faqs/contributing/how-do-i-report-a-security-vulnerability)
