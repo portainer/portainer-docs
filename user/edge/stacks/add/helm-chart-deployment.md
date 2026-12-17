@@ -84,7 +84,7 @@ Next, select a **Helm chart source** from the dropdown. Portainer will retrieve 
 When a Helm chart source is selected for the first time, it may take a moment to download and populate the chart list.
 {% endhint %}
 
-Once a chart is selected, Portainer will automatically import the `values.yaml` file for the latest chart version, displaying it in the right-hand pane for reference. Use the left-hand pane to make any necessary customizations. To deploy a different version, select it from the **Version** dropdown.
+Once a chart is selected, Portainer will automatically import the `values.yaml` file for the latest chart version, displaying it in the right-hand pane for reference. Use the left-hand pane to make any necessary customizations. To deploy a different version, select it from the **Version** dropdown. If the version is left blank, Portainer saves the exact latest version when you create or update the stack. If Portainer can't find the latest version, the stack installs whatever is latest at each deploy. The edit form will indicate this with a tooltip if the version is left blank.
 
 <figure><img src="../../../../.gitbook/assets/2.41-helm-deply-edge-stack.png" alt=""><figcaption></figcaption></figure>
 

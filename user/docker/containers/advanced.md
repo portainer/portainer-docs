@@ -119,6 +119,10 @@ Here you can enable GPU access for the container and configure the GPU settings 
 GPU support is currently only available on Docker Standalone environments, and only supports NVIDIA GPUs.
 {% endhint %}
 
+{% hint style="info" %}
+Non-admins do not see this section when device mapping is restricted on the environment, either directly or through a policy.
+{% endhint %}
+
 | Field/Option | Overview                                                                                                                                                            |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Enable GPU   | Toggle this option on to enable GPU access for the container.                                                                                                       |
