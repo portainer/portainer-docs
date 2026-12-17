@@ -1,6 +1,6 @@
 # Create a Docker, Swarm or Podman registry policy
 
-Define a policy by managing registry access and configuration for Kubernetes clusters.
+Define a policy by managing registry access and configuration for Docker, Swarm or Podman environments.
 
 To create a registry policy, in the menu, under **Environment-related**, select **Policies** then select **Create policy**. From the policy type list, navigate to the **Docker** > **Registry** section, select **Custom** then select **Continue** to begin configuring the policy.
 

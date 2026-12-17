@@ -90,6 +90,10 @@ As an optional step, click **Add user search configuration** to define additiona
 
 In addition to user search, Portainer also gives you the option to set up group search. When configured, if an LDAP user is a member of an LDAP group, and that LDAP Group corresponds to an identically named Portainer [Team](../../user/teams/), then the LDAP user will automatically be placed into the Portainer Team based on their LDAP group membership. This is very useful for automatically granting access to Portainer environments via group membership.
 
+{% hint style="info" %}
+Matching ignores case for ordinary letters but look-alike Unicode characters don't match.
+{% endhint %}
+
 #### Group Base DN
 
 Enter either:

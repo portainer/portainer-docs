@@ -1,5 +1,41 @@
 # Release Notes
 
+## Release 3.2.1 STS <a href="#release-3.2.0-sts" id="release-3.2.0-sts"></a>
+
+December 17, 2026
+
+### Known Issues
+
+* On Async Edge environments, an invalid update schedule date can be displayed when browsing a snapshot
+* kubectl port-forward fails with Portainer kubeconfig in some configurations
+
+**Known issues with Podman**
+
+* Podman 5 and 6 are supported in rootful mode only
+* It's not possible to add Podman environments via socket, when running a Portainer server on Docker (and vice versa)
+* On Podman 6, a stack deployed from a Git repository with relative path volumes deploys, but its stack details page shows no containers
+
+**Known issues with Talos clusters managed by Omni**
+
+* Loading Omni specific information in the Cluster Details view and configuring an existing Talos cluster is currently restricted to Portainer Admins. Environment Admins will get a forbidden error when attempting to do this. This only applies to Omni configuration, and does not affect authentication for any other functionality in the cluster
+
+### New in this release
+
+#### Security
+
+* Fixed LDAP and OAuth logins so an external username can only sign in as the Portainer user with exactly that name
+* Fixed the five-minute lockdown of an uninitialised Portainer instance so it also applies to all API requests
+* Added access control enforcement on container commit, so users can only commit containers they can access
+* Updated Go dependencies across server-ee, agent, compose-unpacker, portainer-updater and helper-reset-password:
+  * Go toolchain to 1.27.5 (CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053)
+  * golang.org/x/net to 0.64.0 (CVE-2026-97044, CVE-2026-97047)
+  * golang.org/x/crypto to 0.60.0 (GO-2026-5932)
+  * github.com/go-openapi/swag/yamlutils to 0.27.1 (CVE-2026-85280)
+
+#### Bug fixes
+
+* Fixed the Update policy button staying disabled after editing an entry in an existing Docker registry access policy, which stopped changes such as adding users from being saved
+
 ## Release 3.2.0 STS <a href="#release-3.2.0-sts" id="release-3.2.0-sts"></a>
 
 December 10, 2026

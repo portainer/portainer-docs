@@ -84,6 +84,10 @@ Configure the user search configurations using the table below as a guide. Click
 
 Configure the group search configurations using the table below as a guide. Click **add group search configuration** to set up multiple configurations.
 
+{% hint style="info" %}
+Matching ignores case for ordinary letters but look-alike Unicode characters don't match.
+{% endhint %}
+
 | Field/Option                 | Overview                                                                                                                                                                     |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Group Search Path (optional) | Click **add another entry** to define specific OUs or folders to search for groups.                                                                                          |
