@@ -145,3 +145,7 @@ This is an optional step and is required only if you do not use automatic user p
 {% endhint %}
 
 Once LDAP has been enabled, from the menu select **Users**. Create a username that matches your LDAP source users with the format defined when you enabled LDAP (either `username` or `username@mydomain.com`).
+
+{% hint style="info" %}
+Matching ignores case for ordinary letters but look-alike Unicode characters don't match.
+{% endhint %}

@@ -85,7 +85,7 @@ Configure the user search configurations using the table below as a guide. Click
 Configure the group search configurations using the table below as a guide. Click **add group search configuration** to set up multiple configurations.
 
 {% hint style="info" %}
-Matching ignores case for ordinary letters but look-alike Unicode characters don't match.
+Group to team matching ignores case for ordinary letters but look-alike Unicode characters don't match.
 {% endhint %}
 
 | Field/Option                 | Overview                                                                                                                                                                     |

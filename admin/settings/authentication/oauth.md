@@ -18,6 +18,10 @@ In the next screen, enter the credentials provided by your OAuth provider, using
 
 If you toggle **Automatic team membership** on, you can choose to automatically add OAuth users to certain Portainer teams based on the **Claim name**. Claim names will be matched with teams or you can manually link a claim name (using regex) with Portainer teams under the **Statically assigned teams** option. You can also define a **Default team** for users who don't belong to any other team.
 
+{% hint style="info" %}
+Matching ignores case for ordinary letters but look-alike Unicode characters don't match.
+{% endhint %}
+
 In addition, you can enable the automatic assignment of admin rights to specified groups if desired.
 
 <figure><img src="../../../.gitbook/assets/2.15-settings-authentication-oauth-team.png" alt=""><figcaption></figcaption></figure>

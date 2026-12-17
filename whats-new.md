@@ -49,5 +49,5 @@ Portainer now uses stronger algorithms in several places:
 This release includes a large number of security fixes, listed in full in the release notes. The Portainer UI's Content-Security-Policy is now tighter. The UI only loads scripts and fonts from the Portainer server, only sends network requests to it, and no longer loads any third-party scripts. Portainer and the Agent also log a warning at startup when `AGENT_SECRET` is not set.
 
 {% hint style="warning" %}
-**Before you upgrade:** 3.2 includes two breaking changes, one to custom template access control and one to Edge ID format. Review the Breaking Changes section of the [release notes](release-notes.md#release-3.2.0-sts) before upgrading.
+**Before you upgrade:** 3.2 includes breaking changes, one to custom template access control and one to Edge ID format. Review the Breaking Changes section of the [release notes](release-notes.md) before upgrading.
 {% endhint %}

@@ -1,6 +1,6 @@
 # Release Notes
 
-## Release 3.2.1 STS <a href="#release-3.2.0-sts" id="release-3.2.0-sts"></a>
+## Release 3.2.1 STS <a href="#release-3.2.1-sts" id="release-3.2.1-sts"></a>
 
 December 17, 2026
 
