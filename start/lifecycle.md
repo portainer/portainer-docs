@@ -99,7 +99,9 @@ Throughout both support periods, we keep 2.45 patched against security vulnerabi
 * For vulnerabilities scored CVSS 7.5 or above in a third-party dependency, within 5 business days of the upstream fix becoming generally available we either release a patch or publish our assessment, interim mitigation and expected fix date.
 * Vulnerabilities scored below 7.5 in a third-party dependency are remediated in quarterly patch releases.
 
-These commitments apply to vulnerabilities confirmed by Portainer, with severity assessed by Portainer under our [security policy](../advanced/security.md). To remediate a vulnerability, we either release a patch or publish an advisory with mitigation and hardening guidance. We publish a status instead of a patch when the dependency fix is not compatible with 2.45 or the dependency is end of life, and release the patch when it is ready. If a reported vulnerability does not affect Portainer, we say so in an advisory, the release notes, or our public documentation.
+These commitments apply to vulnerabilities confirmed by Portainer, with severity assessed by Portainer under our [security policy](../advanced/security.md). To remediate a vulnerability, we either release a patch or publish an advisory with mitigation and hardening guidance. We publish a status instead of a patch when the dependency fix is not compatible with 2.45 or the dependency is end of life, and release the patch when it is ready.
+
+If a reported vulnerability does not affect Portainer, we say so in an advisory, the release notes, or our public documentation, including the CVE status we publish for 2.45. To check whether a CVE your scanner reports affects Portainer, see [Is a CVE reported by my scanner relevant to Portainer?](../faqs/getting-started/is-a-cve-reported-by-my-scanner-relevant-to-portainer.md).
 
 Occasionally, fixing a vulnerability may require a breaking change. This includes a change to the platform versions we test 2.45 against. When a security patch release includes a breaking change, we state it in the release notes and update our [published requirements](requirements-and-prerequisites.md), so you can assess it before upgrading.
 
