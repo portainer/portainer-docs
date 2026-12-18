@@ -316,6 +316,7 @@
   * [Which is more secure, the Agent or the Edge Agent?](faqs/getting-started/which-is-more-secure-the-agent-or-the-edge-agent.md)
   * [What does Portainer's backup include?](faqs/getting-started/what-does-portainers-backup-include.md)
   * [How does Portainer respond to CVEs?](faqs/getting-started/how-does-portainer-respond-to-cves.md)
+  * [Is a CVE reported by my scanner relevant to Portainer?](faqs/getting-started/is-a-cve-reported-by-my-scanner-relevant-to-portainer.md)
   * [Can Portainer’s interface language be changed?](faqs/getting-started/can-portainers-interface-language-be-changed.md)
   * [Why shouldn’t I give all Portainer users admin access?](faqs/getting-started/why-shouldnt-i-give-all-portainer-users-admin-access.md)
   * [Why do we recommend using the Edge Agent instead of the traditional Agent?](faqs/getting-started/why-do-we-recommend-using-the-edge-agent-instead-of-the-traditional-agent.md)
