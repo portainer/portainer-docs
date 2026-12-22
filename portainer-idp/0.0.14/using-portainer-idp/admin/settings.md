@@ -10,9 +10,11 @@ Portainer-IDP deploys every Edge Stack and Edge Group with one Portainer account
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Set up the Edge Admin account** | Creates a Portainer user named `portainer-idp-edge-admin` with the Edge Administrator role, creates an access token for it, checks the token works, and stores it.       |
 | **Rotate credentials**            | Creates and checks a new token before revoking the old one, so deploys keep working throughout.                                                                          |
-| **Save pasted key**               | Stores an access token you created yourself, pasted into **Edge Admin API key**, after checking it works. It must belong to an account with the Edge Administrator role. |
+| **Save pasted key**               | Stores an access token you created yourself, pasted into **Edge Admin API key**, after checking it works. It must belong to an account with the Edge Administrator role; a full Portainer administrator's token is refused. |
 | **Create a dedicated account**    | Shown when the stored key belongs to another account. Replaces it with the dedicated `portainer-idp-edge-admin` account.                                                 |
 | **Test credential**               | Checks the stored credential again.                                                                                                                                      |
+
+Versions before 0.4.0 accepted a full Portainer administrator's token. If yours is one, **Test credential** now reports it as unusable. Replace it with **Create a dedicated account**, or paste an Edge Administrator's token.
 
 {% hint style="info" %}
 When Portainer signs users in with LDAP or OAuth, it can't issue a token to a user created through its API, so the one-click setup isn't available. Create the account and its access token in Portainer, then paste the token.
@@ -34,6 +36,20 @@ The hosts [Source Deploy](../deploy.md#source-deploy) may read public repositori
 
 GitHub, GitLab and Bitbucket are read through their public APIs, and other hosts are treated as GitLab or Gitea compatible. Private and internal addresses are always refused, whatever the list says.
 
+## Git identity hosts
+
+People can name a self-hosted Git server as the **Host URL** of their [Git commit identity](../git-commit-identity.md#self-hosted-git-hosts) only if an administrator chose it. The host of a Git repository a deploy target uses, or of one in Portainer that only administrators can use, is allowed already, as are `github.com` and `gitlab.com`. List any others here, one per line, with the scheme, host and port, for example `http://gitea.internal:3000`. Only exact matches are allowed.
+
+## Git hosts with an unverified certificate
+
+Portainer-IDP checks the TLS certificate of every Git host it calls, because a personal access token is sent with each call. To use a self-hosted server with a self-signed or private certificate, list it here, one per line, with the scheme, host and port, for example `https://gitea.internal:8443`.
+
+Versions before 0.4.0 didn't check certificates. After upgrading, calls to such a server are refused until you list it.
+
+{% hint style="warning" %}
+Anyone able to intercept traffic to a listed host can read the tokens sent to it. Prefer a certificate from a trusted authority.
+{% endhint %}
+
 ## Where other settings live
 
 | Setting                            | Where it lives                                                                                                                                                                                   |
@@ -42,4 +58,3 @@ GitHub, GitLab and Bitbucket are read through their public APIs, and other hosts
 | **Machine credential**             | Mounted into the add-on's pod by Portainer, as the Secret `portainer-idp-token`, whenever it installs, upgrades or repairs the add-on. It can only reach Portainer's add-on configuration store. |
 | **Git commit identities**          | Each user's own, in the add-on's database with the token encrypted. See [Git commit identity](../git-commit-identity.md).                                                                        |
 | **Chart hosts and curated charts** | On the [Helm Charts](helm-charts.md) page.                                                                                                                                                       |
-| **Audit retention**                | Helm chart values. See [Audit log](audit-log.md#retention).                                                                                                                                      |

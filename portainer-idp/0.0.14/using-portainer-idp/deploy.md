@@ -10,7 +10,7 @@ Deploying needs a [Git commit identity](git-commit-identity.md). If you haven't 
 
 Every deploy flow asks for the same destination:
 
-* One or more **Deploy targets**: groups of environments that an administrator or your team has set up. A deployment to a target goes to every environment in it.
+* One or more **Deploy targets**: groups of environments that an administrator has set up. A deployment to a target goes to every environment in it.
 * A **Namespace** declared on those targets.
 
 Only deploy targets and namespaces you're allowed to deploy into are listed. If one you expect is missing, ask an administrator for access. See [Deploy Targets](deploy-targets.md).
@@ -73,7 +73,7 @@ Choose deploy targets and a namespace.
 {% step %}
 ### Chart
 
-Pick a repository Portainer, the catalog or your applications already use, or choose **Use another repository…** and enter its URL. **Which repositories can I use?** lists the allowed hosts. Then search the repository's charts, choose a **Version**, and give the application a name. The chart's README is shown alongside.
+Pick a repository Portainer, the catalog or your applications already use, or choose **Add a repository by URL** under the list and enter its URL. **Which repositories can I use?** lists the allowed hosts. Then search the repository's charts, choose a **Version**, and give the application a name. The chart's README is shown alongside.
 
 {% hint style="info" %}
 Only HTTP Helm repositories are supported. Charts published only to OCI registries aren't available yet.
@@ -103,7 +103,7 @@ Commits the chart and values, and shows the progress on each environment.
 
 ### The Helm policy
 
-Every Helm deploy, edit, upgrade and rollback is rendered and checked first. Under every profile except **Off**, a chart may only create namespaced objects in namespaces you have been granted, with no CustomResourceDefinitions and no cluster-wide RBAC. The profiles then differ:
+Every Helm deploy, edit, upgrade and rollback is rendered and checked first. Under every profile except **Off**, a chart may only create namespaced objects in namespaces you have been granted, with no CustomResourceDefinitions and no cluster-wide RBAC. Unless you're an administrator, a chart's roles are also limited in the same way as [a manifest's](deploy.md#what-portainer-idp-refuses). The profiles then differ:
 
 | Profile        | Pod Security | Service types         | Ingress hosts                         |
 | -------------- | ------------ | --------------------- | ------------------------------------- |
@@ -133,8 +133,16 @@ Before it commits anything, Portainer-IDP refuses:
 
 * **An Ingress with no host, or with a default backend.** It would take every request no other application claims. Enter a host, or expose the application as a NodePort or not at all.
 * **An Ingress host and path another application on the same environments already routes.** The second application would silently get none of the traffic.
-* **A credential set to a literal value**, such as an environment variable named `DB_PASSWORD` with a plain `value`, in Simple Deploy, the Application Builder or a manifest. Use a [secret](secrets.md) instead. Helm values with credential-like names are refused the same way when the chart has **Refuse values that look like plaintext secrets** on. Names that point at a secret, such as `existingSecret`, are fine.
+* **A credential set to a literal value**, such as an environment variable named `DB_PASSWORD` with a plain `value`, in Simple Deploy, the Application Builder or a manifest, or a password or token field in a custom resource. Use a [secret](secrets.md) instead. Helm values with credential-like names are refused the same way when the chart has **Refuse values that look like plaintext secrets** on. Names that point at a secret, such as `existingSecret`, are fine.
+* **An object another application on the same deploy targets already deploys**, such as a Deployment with the same name in the same namespace, on edits and rollbacks as well as new deployments.
+* **YAML that `kubectl` would read differently**, such as an unquoted `yes`, `no`, `on` or `off`, or a number with `_` separators. Quote the value, or write `true`, `false` or a plain number. This applies to Helm values too.
 * **An edit made on a stale copy of a file.** If the application changed after you opened it, the save is refused and says what changed, so you can reload and reapply your changes.
+
+Unless you're an administrator, Portainer-IDP also refuses a manifest that contains:
+
+* **A pod that breaks the Kubernetes Pod Security `baseline` standard**, such as one with a privileged container, host namespaces, a `hostPath` volume or a host port. The refusal names the pod and the rule. This is checked on edits and rollbacks too, so an application an administrator deployed this way needs an administrator to edit it or roll it back.
+* **A Role that could reach another team's secrets**, for example one that reads `secrets`, uses wildcard resources, or creates pods or workloads. A RoleBinding may name only the built-in `view` ClusterRole or a Role in the same file.
+* **A reference to a secret you can't use**, including one in another namespace.
 
 ## Source Deploy
 

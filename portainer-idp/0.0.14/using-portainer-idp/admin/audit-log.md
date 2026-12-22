@@ -26,7 +26,7 @@ Applications, secrets and deploy targets each have an **Activity** tab showing t
 
 ## Retention
 
-By default, events are kept for 90 days, up to 100,000 events, in the add-on's database. Each event is also written to the add-on's standard output as a JSON line tagged `portainer-idp.audit`, so your existing log pipeline or SIEM can collect it. All three can be changed with the chart's `audit.retentionDays`, `audit.maxEvents` and `audit.stdout` values.
+Events are kept for 90 days, up to 100,000 events, in the add-on's database. Each event is also written to the add-on's standard output as a JSON line tagged `portainer-idp.audit`, so your existing log pipeline or SIEM can collect it.
 
 {% hint style="warning" %}
 If the audit store stops accepting writes, Portainer-IDP pauses changes until it can record them again, rather than make changes it can't account for. The Audit log shows an alert when this happens.

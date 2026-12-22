@@ -32,6 +32,12 @@ It also warns you if any [secrets are still stored unencrypted in Git](../secret
 
 If a controller was installed outside Portainer-IDP, choose **Manage with GitOps** to bring it under Portainer-IDP's management. **Remove** uninstalls a controller Portainer-IDP deployed; it's refused while any secret is deployed to that environment.
 
+### Using a mirror for the controller image
+
+By default, the controller image is pulled from `docker.io/bitnami/sealed-secrets-controller`. If your clusters can't reach Docker Hub, enter your mirror's repository on the **Sealed Secrets controller image** card, for example `registry.example.com/mirror/sealed-secrets-controller`, and choose **Save image**. Leave out the tag: Portainer-IDP always uses the version it ships with, so your mirror must carry that tag.
+
+The new image applies the next time you choose **Install** or **Repair**. A controller that's already running isn't changed. Portainer-IDP doesn't set up pull credentials for a private mirror.
+
 ### Where system applications live in Git
 
 The Sealed Secrets controller is a **system application**: it's committed to Git and deployed as an Edge Stack like any other application, but only administrators can see or change it. The first time you choose **Install**, Portainer-IDP asks where system applications live in Git: a **Git Repository**, **Branch** and **Path in repository**. Choose a folder only administrators write to.
