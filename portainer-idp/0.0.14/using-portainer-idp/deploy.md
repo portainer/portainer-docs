@@ -76,7 +76,7 @@ Choose deploy targets and a namespace.
 Pick a repository Portainer, the catalog or your applications already use, or choose **Add a repository by URL** under the list and enter its URL. **Which repositories can I use?** lists the allowed hosts. Then search the repository's charts, choose a **Version**, and give the application a name. The chart's README is shown alongside.
 
 {% hint style="info" %}
-Only HTTP Helm repositories are supported. Charts published only to OCI registries aren't available yet.
+Only HTTPS Helm repositories are supported. Charts published only to OCI registries aren't available yet.
 {% endhint %}
 {% endstep %}
 
