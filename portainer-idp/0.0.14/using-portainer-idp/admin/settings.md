@@ -50,23 +50,6 @@ Versions before 0.4.0 didn't check certificates. After upgrading, calls to such 
 Anyone able to intercept traffic to a listed host can read the tokens sent to it. Prefer a certificate from a trusted authority.
 {% endhint %}
 
-## Helm chart values
-
-These values of the add-on's Helm chart are optional. Portainer's install form has no fields for them.
-
-{% hint style="warning" %}
-If you set these on the Helm release yourself, Portainer puts them back to their defaults when it upgrades the add-on or saves its configuration. Set them again afterwards.
-{% endhint %}
-
-| Value | Default | What it does |
-| --- | --- | --- |
-| `resources` | Requests 50m CPU and 64Mi memory; limits 250m CPU and 512Mi memory | The pod's CPU and memory. Raise `resources.limits.memory` if the pod runs out of memory. |
-| `networkPolicy.enabled` | `false` | Admits traffic to the add-on only from Portainer's pods. Needs a network plugin that enforces NetworkPolicy. |
-| `networkPolicy.portainerNamespace`, `networkPolicy.portainerPodLabels` | `portainer`, `app.kubernetes.io/name: portainer` | Where Portainer's pods run. If these don't match your installation, turning the policy on cuts Portainer off from the add-on. |
-| `networkPolicy.extraIngress` | Empty | Other sources to admit. |
-| `trustedProxies` | Empty (trust any) | Addresses or CIDRs whose forwarded-address headers the [audit log](audit-log.md) believes. |
-| `audit.*` | See [Retention](audit-log.md#retention) | How long the audit log keeps events. |
-
 ## Where other settings live
 
 | Setting                            | Where it lives                                                                                                                                                                                   |
@@ -75,4 +58,3 @@ If you set these on the Helm release yourself, Portainer puts them back to their
 | **Machine credential**             | Mounted into the add-on's pod by Portainer, as the Secret `portainer-idp-token`, whenever it installs, upgrades or repairs the add-on. It can only reach Portainer's add-on configuration store. |
 | **Git commit identities**          | Each user's own, in the add-on's database with the token encrypted. See [Git commit identity](../git-commit-identity.md).                                                                        |
 | **Chart hosts and curated charts** | On the [Helm Charts](helm-charts.md) page.                                                                                                                                                       |
-| **Audit retention**                | Helm chart values. See [Audit log](audit-log.md#retention).                                                                                                                                      |

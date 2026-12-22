@@ -37,8 +37,6 @@ Access lists are enforced by Portainer-IDP, not by Portainer. Anyone who holds e
 
 Portainer-IDP is a single container: a React web application and a small backend, served by Portainer's add-on gateway at `/addons/portainer-idp/` on the same address as Portainer. It runs as one replica in the `portainer-addon-portainer-idp` namespace, with a persistent volume for its database.
 
-The add-on's Service can also be reached from inside the cluster, past the gateway's check of who may open the add-on. Set the chart's `networkPolicy.enabled` value to admit traffic only from Portainer's own pods. See [Helm chart values](../using-portainer-idp/admin/settings.md#helm-chart-values).
-
 ```
 Browser
   → Portainer add-on gateway (same origin as Portainer, your session cookie)
