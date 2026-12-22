@@ -24,7 +24,7 @@ For the best experience, each environment should also have:
 
 ## A default storage class on the Portainer cluster
 
-The add-on keeps a small database on a persistent volume: Git commit identities, deploy targets and the audit log. The cluster Portainer runs on needs a default storage class, or you can name one in the chart's `storageClass` value.
+The add-on keeps a small database on a persistent volume: Git commit identities, deploy targets and the audit log. The cluster Portainer runs on needs a default storage class, or you can name one when you install, under **Advanced configuration** > **Storage class**.
 
 ## A Git repository
 

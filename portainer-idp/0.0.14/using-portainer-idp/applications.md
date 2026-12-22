@@ -30,7 +30,7 @@ Open an application to see its detail page. The header shows its name and the ac
 | **Chart**        | Helm applications only. The chart, version, catalog item, release name and digest, and the values in effect: **Your values**, **Locked by an administrator** and **Catalog defaults**. Shows a banner when a newer pinned version is available. |
 | **Metrics**      | CPU and memory per pod, with a **Live** mode. Needs metrics-server on the cluster.                                                                                                                                                              |
 | **Logs**         | Logs per pod and container, with live streaming.                                                                                                                                                                                                |
-| **Revisions**    | The application's Git history: every commit to its manifest, who made it and when, with a rollback button on each.                                                                                                                              |
+| **Revisions**    | The application's Git history: every commit to its manifest, who made it and when, with a rollback button on each. Shows the newest 30, and **Show older revisions** loads more, up to 100.                                                                                                                              |
 | **Access**       | Who can view, change and delete this application. See [Roles and access control](../architecture/roles.md#access-lists).                                                                                                                        |
 | **Activity**     | Every change made to this application through Portainer-IDP, and by whom.                                                                                                                                                                       |
 
@@ -42,13 +42,15 @@ Open an application to see its detail page. The header shows its name and the ac
 * **Restart** restarts the pods without changing the manifest.
 * **Rollback**, on a row of the **Revisions** tab, restores that version in Git and redeploys it. For a Helm application, Portainer-IDP first checks the older version against the current Helm policy and shows what will change, including a diff of the values.
 * **Redeploy** appears on the **Environments** tab when Portainer has lost its copy of the file. It pulls the file from Git and applies it again.
-* **Delete** removes the application from Portainer and from every environment. **Also delete the manifest file from Git** is ticked by default. If you untick it, the file stays in the repository until someone removes it there.
+* **Delete** removes the application from Portainer and from every environment. **Also delete the manifest file from Git** is ticked by default. If you untick it, the file stays in the repository until someone removes it there. The file is deleted after the application, so if the application can't be removed its file is kept, and if the file can't be deleted a warning says it's still in Git.
 
 Which of these you can use depends on your [role](../architecture/roles.md) and your rights on the application.
 
 ## Changing manifests in Git directly
 
-You can. Changes made in Portainer-IDP are commits to the same file, so the two stay in step, and the **Revisions** tab shows commits made either way. Whether, and how often, Portainer checks the repository for changes is set on the Git repository's GitOps source in Portainer. Portainer-IDP doesn't change that setting.
+You can. Changes made in Portainer-IDP are commits to the same file, so the two stay in step, and the **Revisions** tab shows commits made either way. Portainer deploys a change made in Git only if the Git repository's GitOps source is set to check for changes, which is set in Portainer. Portainer-IDP doesn't change that setting. Otherwise the change waits until the application is next redeployed.
+
+Changes made in Git skip Portainer-IDP's checks, such as [what it refuses](deploy.md#what-portainer-idp-refuses).
 
 ## System applications
 

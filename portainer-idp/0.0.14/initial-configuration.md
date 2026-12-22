@@ -50,6 +50,12 @@ Each user's role in Portainer-IDP comes from the environment roles you assign in
 
 See [Roles and access control](architecture/roles.md) for the full mapping.
 {% endstep %}
+
+{% step %}
+## Give teams access to the add-on
+
+Portainer lets only administrators and members of the add-on's assigned teams open Portainer-IDP. If you didn't assign teams when you installed it, open Portainer-IDP under **Add-on management** and add the teams of everyone who will use it on the **Team access** tab.
+{% endstep %}
 {% endstepper %}
 
 ## In Portainer-IDP
@@ -68,7 +74,7 @@ Everyone who deploys needs a Git commit identity, including administrators. It's
 
 Open **Admin** > **Cluster Readiness**. It checks each environment for an ingress controller, load balancer support, a default storage class, healthy nodes and GPUs, and whether Sealed Secrets is installed. Fix what it reports before developers deploy.
 
-While you're here, install Sealed Secrets on each environment that will hold secrets. The first time you do, you'll be asked where system applications live in Git. See [Cluster Readiness](using-portainer-idp/admin/cluster-readiness.md).
+See [Cluster Readiness](using-portainer-idp/admin/cluster-readiness.md) for the details. You'll install Sealed Secrets from the same page once you have a Git repository.
 
 {% hint style="info" %}
 Use **Disable** on an environment to stop it being added to deploy targets, for example while it's being repaired.
@@ -81,6 +87,12 @@ Use **Disable** on an environment to stop it being added to deploy targets, for 
 Open **Git Repositories** and choose **Add Git Repository**. Enter the repository URL and provider, give Portainer read access, and turn on **Shared with everyone** so developers can use it. Choose **Test connection**, then **Add Git Repository**.
 
 See [Git Repositories](using-portainer-idp/git-repositories.md) for the details.
+{% endstep %}
+
+{% step %}
+## Install Sealed Secrets
+
+Go back to **Cluster Readiness** and install Sealed Secrets on each environment that will hold secrets. The first time you do, you'll be asked where system applications live in Git, and the controller is committed there as you, so this needs the Git commit identity and Git repository from the earlier steps. See [Sealed Secrets](using-portainer-idp/admin/cluster-readiness.md#sealed-secrets).
 {% endstep %}
 
 {% step %}
@@ -110,3 +122,4 @@ Ask everyone to set their [Git commit identity](using-portainer-idp/git-commit-i
 
 * **Curate Helm charts.** Choose which chart repositories developers may use, and add pinned charts to the catalog with locked values. See [Helm Charts](using-portainer-idp/admin/helm-charts.md).
 * **Allow source hosts.** Choose which Git hosts Source Deploy may read public repositories from. See [Settings](using-portainer-idp/admin/settings.md).
+* **Allow Git hosts.** Allow self-hosted Git hosts for commit identities, or trust one with a self-signed certificate. See [Settings](using-portainer-idp/admin/settings.md#git-identity-hosts).

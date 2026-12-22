@@ -46,9 +46,11 @@ A leaked token can release images to the applications that grant the account Rel
 
 ## CI accounts
 
-A CI account is a bot account's access token that can push to the GitOps repository of the deploy targets it covers. Releases made through the API commit with it, as `Portainer IDP`, with the release account in the commit's `IDP-Actor` trailer, so the release account needs no Git token of its own.
+A CI account is a bot account's access token that can push to the GitOps repository of the deploy targets it covers. A release account's releases commit with it, as `Portainer IDP`, with the release account in the commit's `IDP-Actor` trailer, so the release account needs no Git token of its own. Anyone else's release, including one made with their own Portainer access token, commits with their own [Git commit identity](git-commit-identity.md).
 
 Create one from **Administration** > **CI accounts** with a **Name**, the **Deploy targets** it covers, the **Bot account username** and an **Access token**. Turn on **Add [skip ci] to release commits** if the GitOps home is inside the application's own repository. Removing a deploy target from a CI account refuses API releases to it until another CI account covers it.
+
+If the Git host rejects the CI account's token, or won't let it push, a release is refused with `409 ci_integration_auth_failed` and nothing is written. Choose **Replace token** on the CI account's page, or give its bot account write access to the repository.
 
 ## Making a release
 
@@ -79,7 +81,7 @@ When the new image's registry has [registry credentials](secrets.md#registry-cre
 
 Every change Portainer-IDP makes to an application, whether a release, a scale, a rollback or an edit, is a commit to its deploy target's GitOps home: a directory on a branch. If that branch is also the one your CI builds on every push, each commit starts a build. A release then commits again, and the build after it finds the same image and stops.
 
-* **Keep GitOps homes in a deploy repository** that holds only what Portainer-IDP and Portainer deploy, with no CI of its own, or on a **deploy branch** (such as `deploy`) that your workflows don't build. Set the repository and branch on the deploy target's **GitOps target** tab.
+* **Keep GitOps homes in a deploy repository** that holds only what Portainer-IDP and Portainer deploy, with no CI of its own, or on a **deploy branch** (such as `deploy`) that your workflows don't build. Set the repository and branch on the deploy target's **GitOps home** tab.
 * If the home has to stay next to the code, leave it out of the workflow's trigger with `paths-ignore`, for example `paths-ignore: ['deploy/**']`, using `**` so every file below the directory is covered. Or build only on branches the home isn't on, with `branches` or `branches-ignore`.
 * Turn on **Add [skip ci] to release commits** on the CI account, or put `[skip ci]` in a release's `message`. This covers releases only: scales, rollbacks and edits still start a build.
 

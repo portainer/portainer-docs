@@ -18,7 +18,7 @@ Open the account menu and choose **Settings**.
 | ------------------------- | ------------------------------------------------------------------------------------------ |
 | **Provider**              | **GitHub**, **GitLab** or **Gitea / Forgejo**.                                             |
 | **Username**              | Optional. Your username on that provider.                                                  |
-| **Host URL**              | Only for a self-hosted provider, such as GitHub Enterprise Server or a self-hosted GitLab. |
+| **Host URL**              | Only for a self-hosted provider, such as GitHub Enterprise Server or a self-hosted GitLab. It must be a host your administrator allows; see [Self-hosted Git hosts](git-commit-identity.md#self-hosted-git-hosts). |
 | **Personal access token** | A token that can push to the repositories you deploy to.                                   |
 
 Choose **Save identity**.
@@ -30,6 +30,15 @@ Choose **Save identity**.
 Enter a **Test repository URL** and choose **Test connection**. Portainer-IDP checks that the token can both read and write that repository.
 {% endstep %}
 {% endstepper %}
+
+### Self-hosted Git hosts
+
+Portainer-IDP sends your token to the host you name, so it only accepts `github.com`, `gitlab.com` and hosts an administrator chose:
+
+* the host of a Git repository a deploy target uses, or of one in Portainer that only administrators can use; or
+* a host listed under **Git identity hosts** in [Settings](admin/settings.md#git-identity-hosts).
+
+The scheme, host and port must match exactly. Portainer-IDP also checks the host's TLS certificate and sends nothing if it isn't trusted. For a self-signed or private certificate, ask an administrator to list the host under [Git hosts with an unverified certificate](admin/settings.md#git-hosts-with-an-unverified-certificate).
 
 ### Token permissions
 

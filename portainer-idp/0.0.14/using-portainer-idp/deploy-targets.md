@@ -3,14 +3,14 @@
 A **deploy target** is a named place applications are deployed to, such as `production-eu` or `staging`. It brings together three things:
 
 * **Environments**: one or more Kubernetes environments connected with the Edge Agent. A deployment to the target goes to all of them.
-* **A GitOps target**: a [Git repository](git-repositories.md), branch and folder that the target's manifests are committed to.
+* **A GitOps home**: a [Git repository](git-repositories.md), branch and folder that the target's manifests are committed to.
 * **Namespaces**: the namespaces applications may be deployed into, and who may use each one.
 
 Portainer-IDP creates a Portainer Edge Group for each deploy target, and every application deployed to it is an Edge Stack targeted at that group.
 
 ## Creating a deploy target
 
-Open **Deploy Targets** and choose **New deploy target**. The wizard has these steps:
+Only administrators can create a deploy target. Open **Deploy Targets** and choose **New deploy target**. The wizard has these steps:
 
 {% stepper %}
 {% step %}
@@ -26,7 +26,7 @@ Choose one or more Kubernetes Edge environments. Environments an administrator h
 {% endstep %}
 
 {% step %}
-## GitOps target
+## GitOps home
 
 Choose the **Git Repository**, **Branch** and **Path in repository**. The path is a folder this target owns, for example `clusters/production`.
 {% endstep %}
@@ -34,7 +34,7 @@ Choose the **Git Repository**, **Branch** and **Path in repository**. The path i
 {% step %}
 ## Namespaces
 
-Choose **Add namespace** for each namespace applications may use, and under **Who may use it** add the users or teams who may deploy into it. Leave that empty to keep the namespace for administrators.
+Choose **Add namespace** for each namespace applications may use, and under **Who may use it** add the users or teams who may deploy into it. Leave that empty to keep the namespace to yourself and administrators.
 {% endstep %}
 
 {% step %}
@@ -52,13 +52,17 @@ A Kubernetes namespace belongs to its whole cluster, so the same name can't be d
 
 | Tab               | What it's for                                                                                                                     |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Environments**  | The environments in the target. Add or remove them.                                                                               |
-| **GitOps target** | The Git repository, branch and folder manifests are committed to.                                                                     |
+| **Environments**  | The environments in the target. Only administrators can add or remove them.                                                       |
+| **GitOps home**   | The Git repository, branch and folder manifests are committed to. **Change GitOps home** moves it.                                |
 | **Namespaces**    | Add and remove namespaces, and change who may use each one. Removing a namespace deletes it from every environment in the target. |
 | **Deployments**   | Every application and secret deployed to the target.                                                                              |
 | **Ingress**       | How catalog applications get their addresses. See [Ingress](deploy-targets.md#ingress).                                           |
 | **Access**        | Who can see, deploy to and manage the target. See [Access](deploy-targets.md#access).                                             |
 | **Activity**      | Every change made to this target through Portainer-IDP, and by whom.                                                              |
+
+### Changing the GitOps home
+
+You can only move a target to a Git repository you can see in Portainer. While a [CI account](releasing-from-ci.md#ci-accounts) covers the target, only an administrator can change its repository, because the CI account's token is sent to that repository's host. The branch and folder can still be changed by anyone with **Manage**.
 
 ## Ingress
 
@@ -76,12 +80,8 @@ Deploy targets have their own access rights, on the **Access** tab:
 
 | Right      | Allows                                                                                                                 |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **View**   | See the target, its environments, GitOps target and namespaces.                                                        |
+| **View**   | See the target, its environments, GitOps home and namespaces.                                                          |
 | **Deploy** | Deploy applications and secrets onto it, in the namespaces they have been granted.                                     |
-| **Manage** | Change its name, environments, GitOps target, namespaces and ingress settings, delete it, and change this access list. |
+| **Manage** | Change its name, GitOps home, namespaces and ingress settings, delete it, and change this access list. Changing its environments is for administrators only. |
 
 The person who creates a target gets all three. Adding someone to a namespace under **Who may use it** also shows them the target and lets them deploy into that namespace, so most of the time that's the only place you need to grant access. Use the **Access** tab for people who should see or manage the target itself.
-
-{% hint style="info" %}
-Resource quotas and limits per namespace are coming soon.
-{% endhint %}

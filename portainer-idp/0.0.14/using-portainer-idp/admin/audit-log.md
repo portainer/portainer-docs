@@ -4,7 +4,7 @@ The Audit log is an admin-only page, the first page under **Administration**, li
 
 ## What's recorded
 
-Every change made through Portainer-IDP: deploying, editing, scaling, restarting, rolling back and deleting applications; creating and changing secrets, namespaces and deploy targets; Git writes; catalog changes; and settings changes. Each event records whether it **Succeeded**, **Failed** or was **Denied**, and, where it applies, the deploy targets, commits and files involved, and the IP address the request came from.
+Every change made through Portainer-IDP: deploying, editing, scaling, restarting, rolling back and deleting applications; creating and changing secrets, namespaces and deploy targets; Git writes; catalog changes; and settings changes. Each event records whether it **Succeeded**, **Failed** or was **Denied**, and, where it applies, the deploy targets, commits and files involved, and the IP address the request came from. By default that address is taken from the forwarded-address headers of any caller; set the chart's `trustedProxies` value to the addresses of Portainer's pods so a request made directly from inside the cluster can't forge it.
 
 Administrator overrides of the [Helm policy](helm-charts.md) are recorded too, with each rule that was overridden.
 

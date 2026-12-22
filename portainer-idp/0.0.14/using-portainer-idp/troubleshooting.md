@@ -21,7 +21,7 @@ Portainer-IDP has no Edge Admin credential yet. An administrator needs to set it
 
 <details>
 
-<summary>Access required</summary>
+<summary>Edge Admin key refused</summary>
 
 Portainer-IDP's Edge Admin credential is missing, no longer valid, or lacks the Edge Administrator role. An administrator can check it on [Settings](admin/settings.md) with **Test credential**, and replace it with **Rotate credentials**.
 
@@ -32,6 +32,14 @@ Portainer-IDP's Edge Admin credential is missing, no longer valid, or lacks the 
 <summary>Cannot reach Portainer</summary>
 
 The add-on can't connect to Portainer, or Portainer refused its certificate or machine credential. Repairing the add-on in Portainer issues a fresh credential.
+
+</details>
+
+<details>
+
+<summary>You can't open Portainer-IDP</summary>
+
+Portainer lets in only administrators and members of the add-on's teams. An administrator can add your team on the add-on's **Team access** tab, under **Add-on management** in Portainer.
 
 </details>
 
@@ -64,6 +72,22 @@ One or more environments the secret is going to can't decrypt it. An administrat
 <summary>Your saved token can no longer be read</summary>
 
 The encryption key changed. Enter your token again on [Git commit identity](git-commit-identity.md).
+
+</details>
+
+<details>
+
+<summary>Host URL must be github.com, gitlab.com, …</summary>
+
+Your Git commit identity names a self-hosted Git host nobody has allowed. Ask an administrator to add it under **Git identity hosts** in [Settings](admin/settings.md#git-identity-hosts).
+
+</details>
+
+<details>
+
+<summary>The Git host presented a TLS certificate this add-on does not trust</summary>
+
+Nothing was sent to the host. Use a certificate from a trusted authority, or ask an administrator to list the host under **Git hosts with an unverified certificate** in [Settings](admin/settings.md#git-hosts-with-an-unverified-certificate).
 
 </details>
 
@@ -121,7 +145,7 @@ Hover over it. The tooltip says why, usually because your [role](../architecture
 
 <summary>Do developers need Portainer edge rights?</summary>
 
-No. Portainer-IDP deploys with its own Edge Admin credential and checks access itself. Developers need a Portainer account, an environment role that gives them the right Portainer-IDP role, and access to a deploy target and namespace.
+No. Portainer-IDP deploys with its own Edge Admin credential and checks access itself. Developers need a Portainer account in a team on the add-on's **Team access** tab, an environment role that gives them the right Portainer-IDP role, and access to a deploy target and namespace.
 
 </details>
 
@@ -129,7 +153,7 @@ No. Portainer-IDP deploys with its own Edge Admin credential and checks access i
 
 <summary>Can I edit the manifests in Git directly?</summary>
 
-Yes. Changes made in Portainer-IDP are commits to the same file, so the two stay in step. Whether, and how often, Portainer checks the repository for changes is set on the Git repository's GitOps source in Portainer.
+Yes. Changes made in Portainer-IDP are commits to the same file, so the two stay in step. Portainer deploys a change made in Git only if the Git repository's GitOps source is set to check for changes. See [Changing manifests in Git directly](applications.md#changing-manifests-in-git-directly).
 
 </details>
 
@@ -161,6 +185,6 @@ Only encrypted, as Sealed Secrets. Values are encrypted in your browser before t
 
 <summary>What happens to my applications if I remove Portainer-IDP?</summary>
 
-They keep running. The manifests stay in Git and the Edge Stacks stay in Portainer.
+They keep running. The manifests stay in Git and the Edge Stacks stay in Portainer. Removing Portainer-IDP deletes its database, though: everyone's Git commit identity, the deploy targets with their access lists, disabled environments, Helm charts added to the catalog, and the audit log. A reinstall starts without them.
 
 </details>

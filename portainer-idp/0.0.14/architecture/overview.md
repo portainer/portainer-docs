@@ -25,7 +25,7 @@ This has two consequences worth knowing:
 
 In Portainer, deploying Edge Stacks needs the Edge Administrator role, and that role applies to every stack. Portainer-IDP solves this by holding the edge access itself:
 
-* The Portainer-IDP backend holds a single Portainer account with the Edge Administrator role, the **Edge Admin credential**. Every Edge Stack and Edge Group request is made with it. Users need no edge rights of their own, and a request they sent straight to Portainer would be refused.
+* The Portainer-IDP backend holds the access token of a single Portainer account with the Edge Administrator role, the **Edge Admin credential**. A full Portainer administrator's token is refused. Every Edge Stack and Edge Group request is made with it. Users need no edge rights of their own, and a request they sent straight to Portainer would be refused.
 * Before the backend acts, it identifies you from your own Portainer session and checks your [role](roles.md) and the access list of the object you're acting on: the application, secret, namespace, or deploy target. The Edge Admin credential only carries out actions. It's never used to decide who you are.
 * An application's live state goes through the same check. Its Deployment, pods, Services, Ingresses, metrics, and logs are read by the backend and returned only for applications you can see. The namespaces Portainer-IDP creates give users no direct Kubernetes access.
 
@@ -37,6 +37,8 @@ Access lists are enforced by Portainer-IDP, not by Portainer. Anyone who holds e
 
 Portainer-IDP is a single container: a React web application and a small backend, served by Portainer's add-on gateway at `/addons/portainer-idp/` on the same address as Portainer. It runs as one replica in the `portainer-addon-portainer-idp` namespace, with a persistent volume for its database.
 
+The add-on's Service can also be reached from inside the cluster, past the gateway's check of who may open the add-on. Set the chart's `networkPolicy.enabled` value to admit traffic only from Portainer's own pods. See [Helm chart values](../using-portainer-idp/admin/settings.md#helm-chart-values).
+
 ```
 Browser
   → Portainer add-on gateway (same origin as Portainer, your session cookie)
@@ -46,7 +48,7 @@ Browser
       → Edge environments    (live status, logs and metrics, through Portainer)
 ```
 
-* **Nothing in the browser loads from another origin.** Scripts, fonts, and images are served by the add-on itself, so Portainer-IDP works in air-gapped installations, and anything external, such as a Helm repository or a public Git host, is reached through the backend and checked against an allow list.
+* **Nothing in the browser loads from another origin.** Scripts, fonts, and images are served by the add-on itself, so Portainer-IDP works in air-gapped installations, and anything external, such as a Helm repository or a public Git host, is reached through the backend and checked against an allow list. The backend verifies a Git host's TLS certificate unless an administrator lists the host in [Settings](../using-portainer-idp/admin/settings.md#git-hosts-with-an-unverified-certificate).
 * **Credentials stay server-side.** Personal access tokens are encrypted at rest and never returned to the browser. Secret values are sealed in the browser, so the backend never sees them in plaintext.
 
 ## Where things are stored

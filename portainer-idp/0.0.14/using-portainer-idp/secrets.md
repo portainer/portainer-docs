@@ -12,7 +12,7 @@ This means:
 * **The repository holds only ciphertext.** Anyone who can read the repository can't read the values.
 * **Values are write-only.** Portainer-IDP never shows a secret's values again once it's saved, only its key names.
 
-Portainer-IDP also refuses to commit a plain `kind: Secret` to Git from any of its deploy flows.
+Portainer-IDP also refuses to commit a plain `kind: Secret` to Git from any of its deploy flows, and refuses a manifest that refers to a secret you can't use. See [What Portainer-IDP refuses](deploy.md#what-portainer-idp-refuses).
 
 {% hint style="info" %}
 Sealed Secrets must be installed on every environment a secret is deployed to. An administrator installs it from [Cluster Readiness](admin/cluster-readiness.md#sealed-secrets). All environments share one sealing key, so one sealed file works everywhere.

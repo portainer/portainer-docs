@@ -30,7 +30,11 @@ Moving a chart's pin to a new version offers deployed applications an upgrade; i
 
 ### Removing a chart
 
-Applications already deployed from a chart you remove keep running, but can no longer have their values edited or be upgraded. Their **Chart** tab shows **Removed from the catalog**.
+Applications already deployed from a chart you remove keep running and keep their files in Git. Anyone with **Change** on the application whose role allows deploying Helm charts can still edit and upgrade it, from an allowed chart host, and the defaults and locked values they were deployed with still apply. Applications deployed before Portainer-IDP recorded a chart's source can be edited but not upgraded. Their **Chart** tab shows **Removed from the catalog**.
+
+## Image registries
+
+The **Image registries** card limits which registries a chart's images may come from, one per line, for example `ghcr.io/acme`. Leave it empty to allow any registry. Otherwise every image a chart renders, including init containers and Jobs, must come from one on the list. It's checked when a chart is deployed or changed, so running applications are unaffected.
 
 ## Chart hosts
 

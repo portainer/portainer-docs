@@ -15,8 +15,8 @@ Each user has one of four roles in Portainer-IDP, shown as a badge in the accoun
 
 | Portainer-IDP role   | Comes from (Portainer)                                          | Can do                                                                                                                                                                                     |
 | -------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Admin**            | Portainer administrator                                         | Everything, including Cluster Readiness, Helm Charts, Audit log and Settings. Bypasses every access list.                                                                                  |
-| **Standard**         | Environment Administrator or Standard User, or no role assigned | Deploy, edit and delete applications, including any Helm chart from an allowed host; create and change secrets, Git repositories and deploy targets; plus everything a Limited Operator can do. |
+| **Admin**            | Portainer administrator                                         | Everything, including creating deploy targets, Cluster Readiness, Helm Charts, Audit log and Settings. Bypasses every access list.                                                                                  |
+| **Standard**         | Environment Administrator or Standard User, or no role assigned | Deploy, edit and delete applications, including any Helm chart from an allowed host; create and change secrets; add Git repositories; change deploy targets they manage, but not their environments; plus everything a Limited Operator can do. |
 | **Limited Operator** | Operator or Namespace Operator                                  | Scale, restart, redeploy and roll back applications, and release images to those they hold Release on.                                                                                                                                                 |
 | **Read Only**        | Helpdesk or Read-only User                                      | View only.                                                                                                                                                                                 |
 
@@ -34,7 +34,7 @@ Applications, secrets and namespaces each have an **Access** list of users and t
 | ---------- | --------------------------------------------------------------------------------------- |
 | **View**   | See it in lists, and read its status, logs, revisions and activity.                     |
 | **Change** | Edit, restart, redeploy, scale, roll back and retarget it.                              |
-| **Delete** | Remove it. Someone with both **Change** and **Delete** can also change the access list. |
+| **Delete** | Remove it. Someone with both **Change** and **Delete** can also change the access list. A namespace's list also needs **Manage** on its deploy target. |
 | **Release** | Applications only. Release a new container image from CI, and nothing else. **Change** includes it. See [Releasing from CI](../using-portainer-idp/releasing-from-ci.md). |
 
 Whoever creates something gets View, Change and Delete on it (Change includes Release on an application). Something with no access list is visible to administrators only.
